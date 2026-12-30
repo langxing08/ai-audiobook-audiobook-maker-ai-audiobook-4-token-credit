@@ -8,6 +8,7 @@
 // reads the current path (usePathname) to mark the active nav link.
 import { usePathname } from "next/navigation";
 import { Header, Footer, Brand } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -29,6 +30,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           </a>
         ))}
         menuLabel={t.menu}
+        // The account area sits at the header's right end on every width;
+        // sign-in turns live when the owner's Google bridge secrets bind.
+        actions={<AccountArea pricingHref={null} />}
       />
     </>
   );

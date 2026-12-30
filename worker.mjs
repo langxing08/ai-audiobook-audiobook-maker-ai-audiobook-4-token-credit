@@ -196,18 +196,41 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+
 export default {
   async fetch(request, env, ctx) {
+    // preview_noindex: anything served on a host that is not the production
+    // site's own host — every preview, every workers.dev twin — is noindex,
+    // nofollow on pages and redirects; production's own host is never marked.
+    let publicHost = "";
+    if (env.SHIPSITE_ENVIRONMENT === "production") {
+      try { publicHost = new URL(env.NEXT_PUBLIC_SITE_URL).hostname; } catch { /* stays unset */ }
+    }
+    const offPublicHost = new URL(request.url).hostname !== publicHost;
+    const noindexHeaders = offPublicHost ? { "X-Robots-Tag": "noindex, nofollow" } : {};
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...noindexHeaders } });
     const canonical = publicHostRedirect(request, env);
-    if (canonical) return Response.redirect(canonical, 308);
+    if (canonical) return new Response(null, { status: 308, headers: { Location: canonical, ...noindexHeaders } });
     // The site's own /api routes answer before the asset layer; an API
     // response is never an asset lookup, and /api/ paths are exempt from the
     // trailing-slash redirect by contract.
-    const upstream = new URL(request.url).pathname.startsWith("/api/")
-      ? await handleApiRequest(request, env, ctx)
-      : await env.ASSETS.fetch(request);
+    // Sign-in first: the platform's unified Google broker kit answers /api/auth/*
+    // when its bridge secrets are bound. Unbound it returns null, and the site's
+    // own fallbacks below give AccountArea an honest signed-out state — never
+    // a 404 that reads as a serving bug on every page.
+    const broker = await handleShipsiteAuth(request, env, {});
+    // The unbound broker answers /api/auth/* with a bare 404 — "not handled",
+    // not the site's answer. Fall through to the honest fallbacks below so
+    // AccountArea always gets a real signed-out state, never a serving bug.
+    const brokerHandled = Boolean(broker)
+      && !(broker.status === 404 && new URL(request.url).pathname.startsWith("/api/auth/"));
+    const upstream = brokerHandled
+      ? broker
+      : new URL(request.url).pathname.startsWith("/api/")
+        ? await handleApiRequest(request, env, ctx)
+        : await env.ASSETS.fetch(request);
     const response = await retainedStyle(request, upstream, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -227,6 +250,11 @@ export default {
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+    if (offPublicHost) {
+      const isRedirect = [301, 302, 303, 307, 308].includes(response.status);
+      const isHtml = (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html");
+      if (isRedirect || isHtml) headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
@@ -304,6 +332,33 @@ async function handleApiRequest(request, env, ctx) {
     return apiJson({ error: "tts_cloud_not_connected" }, 503);
   }
 
+  // GET /api/pay/status — what checkout would charge with (owner-accounts.md):
+  // the project var, the payment keys actually bound, and the product ids per
+  // tier (none while sales are closed and no payment account is connected).
+  if (path === "/api/pay/status" && method === "GET") {
+    const live = Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+    const test = Boolean(env.PAYMENT_TEST_MERCHANT_ID && env.PAYMENT_TEST_PRIVATE_KEY);
+    return apiJson({
+      ready: false,
+      keysBound: live || test,
+      mode: live ? "live" : test ? "test" : "setup",
+      project: env.SHIPSITE_PROJECT_ID ?? null,
+      products: {},
+    });
+  }
+
+  // AccountArea's honest state while the sign-in bridge secrets are not
+  // bound: no control pretends to be live, and no route answers 404.
+  if (path === "/api/auth/config" && method === "GET") {
+    return apiJson({ sign_in_ready: false, email_link_ready: false });
+  }
+  if (path === "/api/auth/me" && method === "GET") {
+    return apiJson({ signedIn: false }, 401);
+  }
+  if (path === "/api/auth/logout" && (method === "POST" || method === "GET")) {
+    return apiJson({ ok: true });
+  }
+
   // POST /api/_site/contact — the contact form's store (D1), rate limited to
   // five messages per visitor per hour.
   if (path === "/api/_site/contact" && method === "POST") {
@@ -360,6 +415,41 @@ async function handleApiRequest(request, env, ctx) {
     } catch {
       return apiJson({ error: "invalid_signature" }, 400);
     }
+  }
+
+  // POST /api/_site/events — the layout kit's event ingestion. Accepts the
+  // kit's single {name, path, props, sid} (an array works too), even with an
+  // empty sid: aggregate mode, which must retain no identifiers. trial_task
+  // is recorded server-side only and is rejected here.
+  if (path === "/api/_site/events" && method === "POST") {
+    let body;
+    try { body = await request.json(); } catch { return apiJson({ error: "bad_request" }, 400); }
+    const events = Array.isArray(body) ? body : [body];
+    if (!env.DB) return apiJson({ ok: true, stored: 0 });
+    let stored = 0;
+    for (const e of events) {
+      if (!e || typeof e.name !== "string" || !e.name || e.name.length > 80) continue;
+      if (e.name === "trial_task") continue;
+      const name = e.name.slice(0, 80);
+      const evPath = typeof e.path === "string" ? e.path.slice(0, 300) : "";
+      const raw = e.props && typeof e.props === "object" && !Array.isArray(e.props) ? e.props : {};
+      const sid = typeof e.sid === "string" && e.sid ? e.sid.slice(0, 64) : null;
+      let props = raw;
+      if (!sid) {
+        // Aggregate mode: no identifiers ever reach storage.
+        props = {};
+        for (const [k, v] of Object.entries(raw)) {
+          if (/attempt|checkout|session|contact|email|user|^sid$/i.test(k)) continue;
+          props[k] = v;
+        }
+      }
+      const version = typeof props.site_version_id === "string" ? props.site_version_id.slice(0, 64) : null;
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (name, path, props, sid, site_version_id) VALUES (?, ?, ?, ?, ?)"
+      ).bind(name, evPath, JSON.stringify(props), sid, version).run();
+      stored++;
+    }
+    return apiJson({ ok: true, stored });
   }
 
   return apiJson({ error: "not_found" }, 404);
