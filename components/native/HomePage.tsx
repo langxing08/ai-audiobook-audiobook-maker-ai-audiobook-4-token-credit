@@ -31,7 +31,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               return (
                 <Section key={section.id} id={section.id} title={section.title}>
                   <Points
-                    items={(section.items ?? []).map((item) => ({
+                    items={((section.steps ?? section.items) ?? []).map((item) => ({
                       title: item.title,
                       body: item.body,
                     }))}

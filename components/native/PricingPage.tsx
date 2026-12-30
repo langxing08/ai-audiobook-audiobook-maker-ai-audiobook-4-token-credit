@@ -101,6 +101,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const table = comparisonSection?.table;
   const otherSections = sections.filter((section) => !["plans", "comparison", "faq"].includes(section.id));
   const faq = content.faq ?? [];
+  const ctas = content.ctas ?? [];
 
   return (
     <>
@@ -109,6 +110,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <section className="abm-pricing-hero">
           <h1>{content.h1}</h1>
           <p className="abm-lead">{inline(content.heroText)}</p>
+          {ctas.length > 0 ? (
+            <div className="abm-hero-actions">
+              <a className="ss-primary" href={ctas[0]?.href ?? "/"}>{ctas[0]?.label}</a>
+              {ctas[1] ? (
+                <a className="ss-secondary" href={ctas[1].href}>{ctas[1].label}</a>
+              ) : null}
+            </div>
+          ) : null}
         </section>
 
         {plansSection ? (

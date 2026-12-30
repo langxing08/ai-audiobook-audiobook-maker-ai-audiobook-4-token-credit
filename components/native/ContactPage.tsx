@@ -72,7 +72,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               <label className="ss-field-label" htmlFor="contact-message">{t.contactMessage}</label>
               <textarea className="ss-field" id="contact-message" name="message" required minLength={2} />
             </div>
-            <button className="ss-btn-primary contact-send" type="submit" aria-busy={state === "sending"} disabled={state === "sending"}>
+            <button className="ss-primary contact-send" type="submit" aria-busy={state === "sending"} disabled={state === "sending"}>
               {state === "sending" ? t.contactSending : t.contactSend}
             </button>
             <p

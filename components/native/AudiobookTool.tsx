@@ -485,7 +485,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
           <div className="capability-actions">
             <button
               type="button"
-              className="ss-btn-primary primary"
+              className="ss-primary"
               data-jtbd-action
               data-tool-action="primary"
               aria-disabled={phase === "working" ? undefined : canBuild ? undefined : "true"}
@@ -496,7 +496,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
             </button>
             <button
               type="button"
-              className="ss-btn-secondary"
+              className="ss-secondary"
               onClick={onPreview}
               aria-disabled={phase === "working" || previewBusy || !canBuild ? "true" : undefined}
             >

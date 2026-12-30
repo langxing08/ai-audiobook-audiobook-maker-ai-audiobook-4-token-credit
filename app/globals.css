@@ -173,6 +173,9 @@ a:hover { color: var(--accent); }
   transition: color 0.15s var(--ease);
 }
 .ss-secondary:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.ss-secondary[aria-disabled="true"],
+.ss-secondary:disabled { opacity: 0.45; cursor: not-allowed; text-decoration-color: var(--line); }
+.ss-secondary[aria-disabled="true"]:hover { color: var(--text); }
 
 .ss-hint { color: var(--text-muted); font-size: 0.9375rem; }
 
@@ -509,7 +512,7 @@ a:hover { color: var(--accent); }
   padding: clamp(16px, 2.2vw, 26px);
 }
 .abm-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.abm-input-col { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.abm-input-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; min-width: 0; }
 .abm-paste { min-height: 172px; resize: vertical; white-space: pre-wrap; }
 .abm-filechip {
   display: flex;
@@ -573,7 +576,7 @@ a:hover { color: var(--accent); }
   gap: 14px;
   margin-top: 18px;
 }
-.capability-actions .ss-btn-primary { min-width: min(320px, 100%); }
+.capability-actions .ss-primary { min-width: min(320px, 100%); }
 .abm-enginenote { margin: 0; max-width: 46ch; }
 .abm-progress-row { display: grid; gap: 10px; margin-top: 14px; }
 .abm-keepopen { color: var(--text-muted); }
@@ -774,7 +777,8 @@ a:hover { color: var(--accent); }
 .abm-pricing-hero { max-width: 720px; margin: 0 auto; text-align: center; }
 .abm-pricing-hero h1 { font-family: "Petrona", Georgia, serif; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
 .abm-lead { color: var(--text); max-width: 62ch; margin: 1.1rem auto 0; text-wrap: pretty; font-size: 1.0625rem; }
-.abm-visually-hidden-title { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.abm-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.5rem; }
+.abm-visually-hidden-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .abm-plans { margin-top: 2.75rem; }
 .abm-plans-lead { text-align: center; color: var(--text-muted); max-width: 62ch; margin: 0 auto 1.75rem; text-wrap: pretty; }
 .abm-tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; max-width: 1080px; margin: 0 auto; }
@@ -810,7 +814,8 @@ p.abm-card-sub { color: var(--text-muted); margin: -6px 0 0; font-size: 0.9375re
 .abm-card-action { justify-self: start; }
 .abm-card-note { color: var(--text-muted); font-size: 0.875rem; margin: 0; }
 .abm-sale-note { color: var(--text-muted); text-align: center; max-width: 62ch; margin: 1.75rem auto 0; font-size: 0.9375rem; text-wrap: pretty; }
-.abm-tablewrap { overflow-x: auto; background: var(--surface); border-radius: var(--radius); margin-top: 1.25rem; }
+.abm-tablewrap { overflow-x: auto; background: var(--surface); border-radius: var(--radius); margin-top: 1.25rem; padding: 2px 4px 6px; }
+.abm-tablewrap table { min-width: 620px; }
 .abm-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .abm-table th, .abm-table td { padding: 10px 16px; text-align: left; vertical-align: top; }
 .abm-table thead th { color: var(--text-muted); font-size: 0.875rem; border-bottom: 2px solid var(--line); }

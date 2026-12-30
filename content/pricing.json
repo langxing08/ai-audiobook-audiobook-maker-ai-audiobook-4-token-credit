@@ -5,46 +5,14 @@
   "heroText": "The free tier already does the whole job in your browser. These plans buy cloud rendering instead: premium voices, a single chaptered M4B file, and room for longer books.",
   "ctas": [
     {
-      "label": "Subscribe to Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro"
+      "label": "Start converting free",
+      "href": "/",
+      "primary": true
     },
     {
-      "label": "Subscribe to Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual"
-    },
-    {
-      "label": "Subscribe to Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Subscribe to Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual"
-    },
-    {
-      "label": "Buy 100 credits",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-100"
-    },
-    {
-      "label": "Buy 300 credits",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack-300"
+      "label": "Ask a billing question",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
@@ -59,7 +27,7 @@
         },
         {
           "title": "Cloud credits — monthly",
-          "body": "Premium cloud voices and one chaptered M4B audiobook per book. 1 credit = 10,000 characters, about 10 minutes of audio. Monthly credits reset each month and you can cancel anytime. Pro: $6 a month for 150 credits ($0.04 per credit), or $45 billed yearly at $3.75 a month, save 38%. Studio: $14 a month for 450 credits ($0.031 per credit), or $129 billed yearly at $10.75 a month, save 23%. Pro is the best value for a first book."
+          "body": "Premium cloud voices and one chaptered M4B audiobook per book. 1 credit = 10,000 characters, about 10 minutes of audio. Monthly credits reset each month and you can cancel anytime. Pro: $6 a month for 150 credits ($0.04 per credit), or $45 billed yearly at $3.75 a month, save 37.5%. Studio: $14 a month for 450 credits ($0.031 per credit), or $129 billed yearly at $10.75 a month, save 23.2%. Pro is the best value for a first book."
         },
         {
           "title": "Cloud credits — one-time packs",
@@ -131,11 +99,11 @@
     },
     {
       "question": "How do I cancel, and what happens to my credits?",
-      "answer": "Cancel from your account at any time; you keep the credits you have already paid for until the end of the paid period. Refunds follow the [refund policy](/refund/)."
+      "answer": "The plans are not on sale yet, so there is nothing to cancel today. When they open, you cancel from your account at any time and keep the credits you have already paid for until the end of the paid period. Refunds follow the [refund policy](/refund/)."
     },
     {
       "question": "How is payment handled?",
-      "answer": "Checkout runs on a hosted payment page, so your card details never reach this site. Tax, where it applies, is shown in checkout before you confirm."
+      "answer": "When the plans open, checkout runs on a hosted payment page, so your card details never reach this site. Tax, where it applies, is shown in checkout before you confirm."
     }
   ],
   "schema": {
