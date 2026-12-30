@@ -90,6 +90,7 @@ const primary = {
   cloudSignedOut: "Cloud rendering needs an account — sign in to use your credits.",
 
   // contact form
+  contactName: "Your name (optional)",
   contactMessage: "What do you need?",
   contactEmail: "Your email, for the reply",
   contactSend: "Send message",

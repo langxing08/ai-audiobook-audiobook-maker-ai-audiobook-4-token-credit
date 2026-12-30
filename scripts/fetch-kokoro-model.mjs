@@ -49,7 +49,17 @@ async function loadBuffer(entry) {
     const buf = readFileSync(distPath);
     if (buf.length === entry.bytes && sha256(buf) === entry.sha256) return buf;
   }
-  // 3. download from the pinned URL
+  // 3. a WASM engine file ships in the installed onnxruntime-web package
+  if (entry.from) {
+    const buf = readFileSync(entry.from);
+    if (buf.length !== entry.bytes || sha256(buf) !== entry.sha256) {
+      throw new Error(`checksum mismatch for ${entry.from}: got ${buf.length}B ${sha256(buf)}`);
+    }
+    mkdirSync(join(CACHE, entry.out, ".."), { recursive: true });
+    writeFileSync(cachePath, buf);
+    return buf;
+  }
+  // 4. download from the pinned URL
   const res = await fetch(entry.url, { redirect: "follow" });
   if (!res.ok) throw new Error(`download failed ${res.status} for ${entry.url}`);
   const buf = Buffer.from(await res.arrayBuffer());

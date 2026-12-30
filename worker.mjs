@@ -202,7 +202,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // The site's own /api routes answer before the asset layer; an API
+    // response is never an asset lookup, and /api/ paths are exempt from the
+    // trailing-slash redirect by contract.
+    const upstream = new URL(request.url).pathname.startsWith("/api/")
+      ? await handleApiRequest(request, env, ctx)
+      : await env.ASSETS.fetch(request);
+    const response = await retainedStyle(request, upstream, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -247,3 +253,114 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+// ---------------------------------------------------------------------------
+// The site's API (the backend contract's routes). The launch is free-first:
+// the browser tool runs entirely on the visitor's device, sign-in and
+// payments are not live yet, and every route answers the contract's honest
+// state for that instead of pretending work happened.
+// ---------------------------------------------------------------------------
+
+function apiJson(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+// Session lookup for the signed-in-only routes. The launch has no sign-in
+// flow, so no cookie ever matches and these routes answer 401 auth_required.
+async function readSession(request, env) {
+  const cookie = request.headers.get("Cookie") ?? "";
+  const match = cookie.match(/(?:^|;\s*)abm_session=([A-Za-z0-9_-]{16,})/);
+  if (!match || !env.DB) return null;
+  try {
+    const now = new Date().toISOString();
+    return (await env.DB
+      .prepare("SELECT user_id, expires_at FROM sessions WHERE token = ? AND expires_at > ?")
+      .bind(match[1], now)
+      .first()) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function handleApiRequest(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/api";
+  const method = request.method.toUpperCase();
+
+  // GET /api/pay/plan — public tier limits, probe-safe.
+  if (path === "/api/pay/plan" && method === "GET") {
+    return apiJson({ tier: "free", monthly_credits: 0, single_book_limit_chars: 300000 });
+  }
+
+  // Cloud rendering and usage sit behind sign-in, and the cloud voice engine
+  // itself is not connected yet.
+  if (path === "/api/render" || path === "/api/render/status" || path === "/api/usage") {
+    if (method !== "GET" && method !== "POST") return apiJson({ error: "bad_request" }, 405);
+    const session = await readSession(request, env);
+    if (!session) return apiJson({ error: "auth_required" }, 401);
+    return apiJson({ error: "tts_cloud_not_connected" }, 503);
+  }
+
+  // POST /api/_site/contact — the contact form's store (D1), rate limited to
+  // five messages per visitor per hour.
+  if (path === "/api/_site/contact" && method === "POST") {
+    let body;
+    try { body = await request.json(); } catch { return apiJson({ error: "bad_request" }, 400); }
+    const message = typeof body?.message === "string" ? body.message.trim() : "";
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
+    const name = typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "";
+    if (!message || message.length > 10000) return apiJson({ error: "bad_request" }, 400);
+    if (!email || email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return apiJson({ error: "bad_request" }, 400);
+    if (!env.DB) return apiJson({ error: "storage_unavailable" }, 503);
+    try {
+      const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+      const cutoff = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+      const recent = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE visitor_ip = ? AND created_at > ?")
+        .bind(ip, cutoff)
+        .first();
+      if ((recent?.n ?? 0) >= 5) return apiJson({ error: "rate_limited" }, 429);
+      await env.DB
+        .prepare("INSERT INTO shipsite_contact_messages (name, email, message, visitor_ip, created_at) VALUES (?, ?, ?, ?, ?)")
+        .bind(name || null, email, message, ip, new Date().toISOString())
+        .run();
+      return apiJson({ ok: true });
+    } catch (error) {
+      console.warn("contact-store-failed:", error?.message ?? error);
+      return apiJson({ error: "storage_unavailable" }, 500);
+    }
+  }
+
+  // Payments: sales are closed at launch, and no payment account is bound.
+  // Checkout and portal refuse honestly; the webhook verifies signatures
+  // first and never writes on an unverifiable event.
+  if (path === "/api/pay/checkout" || path === "/api/pay/return" || path === "/api/pay/portal") {
+    return apiJson({ error: "payment_not_connected" }, 503);
+  }
+  if (path === "/api/pay/webhook" && method === "POST") {
+    const key = env.PAYMENT_PRIVATE_KEY ?? env.PAYMENT_TEST_PRIVATE_KEY;
+    const signature = request.headers.get("X-Signature") ?? request.headers.get("Stripe-Signature") ?? "";
+    try {
+      if (!key || !signature) return apiJson({ error: "invalid_signature" }, 400);
+      const payload = await request.text();
+      const { createHmac, timingSafeEqual } = await import("node:crypto");
+      const digest = createHmac("sha256", key).update(payload).digest("hex");
+      const given = signature
+        .split(",")
+        .map((part) => part.trim().replace(/^v1=/, ""))
+        .find((part) => part.length >= 32) ?? "";
+      const a = Buffer.from(digest);
+      const b = Buffer.from(given);
+      if (a.length !== b.length || !timingSafeEqual(a, b)) return apiJson({ error: "invalid_signature" }, 400);
+      // A validly signed event is acknowledged; no purchasable state exists yet.
+      return apiJson({ received: true });
+    } catch {
+      return apiJson({ error: "invalid_signature" }, 400);
+    }
+  }
+
+  return apiJson({ error: "not_found" }, 404);
+}

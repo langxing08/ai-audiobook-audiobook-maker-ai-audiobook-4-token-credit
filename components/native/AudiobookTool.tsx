@@ -599,7 +599,9 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                   )}
                 </div>
                 {fullUrl && (
-                  <div className="abm-player-row">
+                  <div className="abm-player">
+                    <p className="abm-player-caption">{t.listenPreview}</p>
+                    <div className="abm-player-row">
                     <button
                       type="button"
                       className="abm-play"
@@ -639,6 +641,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                     <span className="abm-time">
                       {fmtDuration(pos)} / {fmtDuration(dur)}
                     </span>
+                    </div>
                   </div>
                 )}
                 {stoppedEarly && <p className="abm-note">{t.stoppedNote}</p>}
