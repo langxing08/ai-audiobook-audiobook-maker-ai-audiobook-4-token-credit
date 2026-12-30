@@ -1,0 +1,150 @@
+{
+  "title": "Audiobook Maker Pricing – Free Browser Plans & Cloud Credits",
+  "description": "Free whole-book conversion in your browser, or cloud credits for premium voices and chaptered M4B audiobooks. Monthly plans from $6, credit packs from $12.",
+  "h1": "Audiobook Maker pricing",
+  "heroText": "The free tier already does the whole job in your browser. These plans buy cloud rendering instead: premium voices, a single chaptered M4B file, and room for longer books.",
+  "ctas": [
+    {
+      "label": "Subscribe to Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro"
+    },
+    {
+      "label": "Subscribe to Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual"
+    },
+    {
+      "label": "Subscribe to Studio",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio"
+    },
+    {
+      "label": "Subscribe to Studio yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual"
+    },
+    {
+      "label": "Buy 100 credits",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-100"
+    },
+    {
+      "label": "Buy 300 credits",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack-300"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "One price per place you might be: in your browser at no cost, converting regularly, or converting once.",
+      "items": [
+        {
+          "title": "Free — everything in your browser",
+          "body": "Whole-book conversion with no sign-up. Books up to 20 MB or 300,000 characters, voice previews, and a download of an MP3 plus a chapter ZIP. The file never leaves your device. The quiet route here is simply to [start using the tool](/)."
+        },
+        {
+          "title": "Cloud credits — monthly",
+          "body": "Premium cloud voices and one chaptered M4B audiobook per book. 1 credit = 10,000 characters, about 10 minutes of audio. Monthly credits reset each month and you can cancel anytime. Pro: $6 a month for 150 credits ($0.04 per credit), or $45 billed yearly at $3.75 a month, save 38%. Studio: $14 a month for 450 credits ($0.031 per credit), or $129 billed yearly at $10.75 a month, save 23%. Pro is the best value for a first book."
+        },
+        {
+          "title": "Cloud credits — one-time packs",
+          "body": "The same premium voices and M4B packaging, bought once for a single book or a busy month. Credits never expire. 100 credits for $12 ($0.12 per credit); 300 credits for $30 ($0.10 per credit)."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What the plans change",
+      "body": "Only the four rows below differ; everything else is the same tool.",
+      "table": {
+        "caption": "Free browser tool versus paid cloud plans",
+        "columns": [
+          "Feature",
+          "Free",
+          "Paid cloud plans"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Runs on",
+              "Your device",
+              "Our server"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Voices",
+              "Browser voices",
+              "Premium cloud voices"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Finished file",
+              "MP3 + chapter ZIP",
+              "One chaptered M4B audiobook"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Credits",
+              "No credits needed",
+              "150–450 a month, or packs that never expire"
+            ],
+            "status": "working"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "How the credits work, in plain terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly does one credit buy?",
+      "answer": "One credit renders 10,000 characters, about 10 minutes of finished audio. A 90,000-character novella therefore takes about 9 credits; a full 300,000-character book takes about 30."
+    },
+    {
+      "question": "Do credits run out or carry over?",
+      "answer": "Monthly plan credits reset at the start of each cycle; unused ones do not carry over. Credits from one-time packs never expire and stay on your account until used."
+    },
+    {
+      "question": "How do I cancel, and what happens to my credits?",
+      "answer": "Cancel from your account at any time; you keep the credits you have already paid for until the end of the paid period. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "question": "How is payment handled?",
+      "answer": "Checkout runs on a hosted payment page, so your card details never reach this site. Tax, where it applies, is shown in checkout before you confirm."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Audiobook Maker pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audiobook Maker"
+    }
+  }
+}

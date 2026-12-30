@@ -1,0 +1,101 @@
+{
+  "title": "Audiobook Maker – Turn EPUB, PDF & Text into Audiobooks Free",
+  "description": "A free audiobook maker that runs in your browser: turn an EPUB, PDF or pasted text into chapters, preview a voice, and download the audiobook as MP3. No sign-up.",
+  "h1": "Audiobook Maker",
+  "heroText": "This audiobook maker turns the book you already wrote into audio you can listen to anywhere. Upload an EPUB or PDF or paste your text, hear a voice preview of your own words, and download the finished audiobook as an MP3 plus one audio file per chapter in a ZIP. It runs in your browser, your file never leaves your device, and it is free with no sign-up.",
+  "ctas": [
+    {
+      "label": "Convert my book",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See cloud plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Make the audiobook",
+      "body": "Add your manuscript above, pick a voice, and you can listen to a preview of your own words before the full render starts. The finished MP3 and chapter files are yours to download the moment it is done."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, all on this page. Nothing to install and nothing to sign up for.",
+      "steps": [
+        {
+          "title": "Add your book",
+          "body": "Upload an EPUB, PDF or TXT file, or paste your text straight in. Everything happens in your browser, so a pdf to audiobook job never sends your manuscript anywhere."
+        },
+        {
+          "title": "Check the chapters",
+          "body": "The tool splits your book into chapters automatically. Chapter markers travel with the audio, so a player can jump between chapters instead of guessing where they start."
+        },
+        {
+          "title": "Preview the voice",
+          "body": "Pick one of the built-in voices and hear a voice preview of a paragraph from your own book before you render the whole thing. Switching voices costs nothing."
+        },
+        {
+          "title": "Download the audiobook",
+          "body": "The full audiobook is made on your device and saved as an MP3, with each chapter as its own file in a ZIP. A render takes as long as your machine takes; a free browser tool does not promise speed."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Make your audiobook now",
+      "body": "Scroll up, add your manuscript, and press the one button."
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "The questions people ask most about making an audiobook, answered below."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the audiobook maker really free?",
+      "answer": "Yes. Parsing, preview and the finished MP3 and chapter ZIP all run in your browser and cost nothing, with no account. Paid plans add premium voices and a single chaptered M4B file, sold as credits on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "How long a book can it handle?",
+      "answer": "There is no size limit per book. The pricing page states no size limit for the browser tool. Longer books belong to the paid plans, which take bigger inputs."
+    },
+    {
+      "question": "Can I get the whole book as one file?",
+      "answer": "The free tool gives you an MP3 plus one audio file per chapter in a ZIP, which is how most players keep the chapter list. If you want everything packaged as a single chaptered M4B audiobook, the paid plans do that in the cloud."
+    },
+    {
+      "question": "What is an AI audiobook?",
+      "answer": "An AI audiobook is one narrated by a synthetic voice instead of a human reader. The free voices here come from an open text-to-speech model that runs entirely in your browser; the paid plans use a stronger cloud model."
+    },
+    {
+      "question": "Who runs Audiobook Maker?",
+      "answer": "An independent site run by its owner. It is not affiliated with any audiobook platform or retailer named anywhere on the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Audiobook Maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "A browser-based audiobook maker that turns EPUB, PDF or pasted text into a downloadable MP3 audiobook with chapter files, free and without sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Audiobook Maker"
+        }
+      }
+    ]
+  }
+}
