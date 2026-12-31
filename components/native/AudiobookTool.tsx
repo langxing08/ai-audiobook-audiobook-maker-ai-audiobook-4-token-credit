@@ -437,10 +437,10 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                 placeholder={t.textPlaceholder}
                 spellCheck={false}
               />
-              <p className="abm-note" data-shipsite-sample>
-                {t.sampleCaption}{" "}
-                <button type="button" className="ss-quietlink" onClick={onTrySample}>{t.trySample}</button>
-              </p>
+              <div className="abm-note abm-sampler" data-shipsite-sample>
+                <p>{t.sampleCaption}</p>
+                <button type="button" className="ss-secondary abm-sample-btn" onClick={onTrySample}>{t.trySample}</button>
+              </div>
             </div>
           </div>
 
@@ -464,6 +464,14 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
             <details className="abm-more">
               <summary>{t.moreOptions}</summary>
               <div className="abm-more-body">
+                <button
+                  type="button"
+                  className="ss-secondary"
+                  onClick={onPreview}
+                  aria-disabled={phase === "working" || previewBusy || !canBuild ? "true" : undefined}
+                >
+                  {previewPlaying ? t.previewPause : previewBusy ? t.statusPreviewing : t.listenPreview}
+                </button>
                 <label className="abm-speed">
                   <span>{t.speedLabel}</span>
                   <input
@@ -493,14 +501,6 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
               onClick={phase === "working" ? () => { stopRef.current = true; } : onBuild}
             >
               {phase === "working" ? t.stop : canBuild ? t.build : t.buildNotReady}
-            </button>
-            <button
-              type="button"
-              className="ss-secondary"
-              onClick={onPreview}
-              aria-disabled={phase === "working" || previewBusy || !canBuild ? "true" : undefined}
-            >
-              {previewPlaying ? t.previewPause : previewBusy ? t.statusPreviewing : t.listenPreview}
             </button>
             <p className="abm-note abm-enginenote">{t.engineNote}</p>
           </div>

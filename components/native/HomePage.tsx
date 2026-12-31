@@ -1,6 +1,7 @@
 // The home page: the tool first, nothing above it but the H1, the approved copy
-// below in the content file's own order (tool → how-it-works → start → faq).
-import { HeroTool, Section, Points, Closing, Faq } from "@/components/Layout";
+// below in the content file's own order (tool → how-it-works → faq → start, so
+// the page ends on the closing section with its link back to the tool).
+import { HeroTool, Section, Closing, Faq, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import AudiobookTool from "./AudiobookTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
@@ -46,12 +47,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             if (section.id === "how-it-works") {
               return (
                 <Section key={section.id} id={section.id} title={section.title} aside={spinesFigure}>
-                  <Points
-                    items={((section.steps ?? section.items) ?? []).map((item) => ({
-                      title: item.title,
-                      body: item.body,
-                    }))}
-                  />
+                  <ol className="home-steps">
+                    {((section.steps ?? section.items) ?? []).map((item) => (
+                      <li key={item.title}>
+                        <p className="home-step-head">{item.title}</p>
+                        <p>{inline(item.body)}</p>
+                      </li>
+                    ))}
+                  </ol>
                 </Section>
               );
             }

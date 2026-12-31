@@ -139,8 +139,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <p className="abm-big-sub">{sub.yearly}</p>
                 <p className="abm-big-sub">{sub.credits}</p>
                 <p className="abm-card-note">
-                  1 credit = 10,000 characters, about 10 minutes of audio. Premium cloud voices, one chaptered M4B per
-                  book.
+                  For books that outgrow the free tier; the FAQ below spells out what one credit covers.
                 </p>
               </div>
 
@@ -170,7 +169,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   <span className="abm-big-unit"> once</span>
                 </p>
                 <p className="abm-big-sub">{pack.credits}</p>
-                <p className="abm-card-note">The same premium voices and M4B packaging as the monthly plans.</p>
+                <p className="abm-card-note">Bought once — no subscription, no renewal.</p>
               </div>
             </div>
             <p className="abm-sale-note">
