@@ -8,58 +8,31 @@ import { Section, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
-type SubTier = {
+type CloudPlan = {
   id: string;
   label: string;
-  big: string; // the figure the column shows large for this row
-  bigUnit: string;
-  billed: string;
-  save?: string;
+  monthly: string; // the contract's monthly price
+  yearly: string; // the contract's yearly price, shown beside the monthly one
   credits: string;
-  perCredit: string;
+  best?: boolean;
 };
 
-const SUB_MONTHLY: SubTier[] = [
+// Exactly the plans the approved pricing contract sells, by name, price and period.
+const CLOUD_PLANS: CloudPlan[] = [
   {
     id: "pro",
     label: "Pro",
-    big: "$6",
-    bigUnit: "a month",
-    billed: "$6 billed monthly",
+    monthly: "$6 a month",
+    yearly: "$45 a year, billed yearly",
     credits: "150 credits a month",
-    perCredit: "$0.04 per credit",
+    best: true,
   },
   {
     id: "studio",
     label: "Studio",
-    big: "$14",
-    bigUnit: "a month",
-    billed: "$14 billed monthly",
+    monthly: "$14 a month",
+    yearly: "$129 a year, billed yearly",
     credits: "450 credits a month",
-    perCredit: "$0.031 per credit",
-  },
-];
-
-const SUB_YEARLY: SubTier[] = [
-  {
-    id: "pro-annual",
-    label: "Pro yearly",
-    big: "$3.75",
-    bigUnit: "a month",
-    billed: "$45 billed yearly",
-    save: "Save 37.5%",
-    credits: "150 credits a month",
-    perCredit: "$0.025 per credit",
-  },
-  {
-    id: "studio-annual",
-    label: "Studio yearly",
-    big: "$10.75",
-    bigUnit: "a month",
-    billed: "$129 billed yearly",
-    save: "Save 23.2%",
-    credits: "450 credits a month",
-    perCredit: "$0.024 per credit",
   },
 ];
 
@@ -67,33 +40,22 @@ const PACKS = [
   {
     id: "pack-100",
     label: "100 credits",
-    big: "$12",
-    bigUnit: "one-time",
-    billed: "$12, once",
+    price: "$12 once",
     credits: "100 credits, never expire",
-    perCredit: "$0.12 per credit",
   },
   {
     id: "pack-300",
     label: "300 credits",
-    big: "$30",
-    bigUnit: "one-time",
-    billed: "$30, once",
+    price: "$30 once",
     credits: "300 credits, never expire",
-    perCredit: "$0.10 per credit",
   },
 ];
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
-  const [period, setPeriod] = useState<"month" | "year">("month");
   const [subId, setSubId] = useState("pro");
   const [packId, setPackId] = useState("pack-100");
 
-  const rows = period === "month" ? SUB_MONTHLY : SUB_YEARLY;
-  // A switch of period keeps the same plan (Pro stays Pro), at its other cadence.
-  const counterpart = (id: string) =>
-    id.startsWith("studio") ? (period === "month" ? "studio" : "studio-annual") : period === "month" ? "pro" : "pro-annual";
-  const sub = rows.find((tier) => tier.id === subId) ?? rows[0];
+  const sub = CLOUD_PLANS.find((tier) => tier.id === subId) ?? CLOUD_PLANS[0];
   const pack = PACKS.find((tier) => tier.id === packId) ?? PACKS[0];
   const sections = content.sections ?? [];
   const plansSection = sections.find((section) => section.id === "plans");
@@ -147,35 +109,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               {/* Cloud subscription — contract figures, on sale when accounts arrive */}
               <div className="abm-card abm-card-cloud">
                 <div className="abm-card-head">
-                  <h3>Cloud credits — monthly</h3>
+                  <h3>Cloud plans</h3>
                   <span className="abm-soon">Coming soon</span>
                 </div>
-                <div className="abm-toggle" role="group" aria-label="Billing period">
-                  <button
-                    type="button"
-                    className={period === "month" ? "is-on" : ""}
-                    aria-pressed={period === "month"}
-                    onClick={() => {
-                      setPeriod("month");
-                      setSubId(counterpart(subId));
-                    }}
-                  >
-                    Monthly
-                  </button>
-                  <button
-                    type="button"
-                    className={period === "year" ? "is-on" : ""}
-                    aria-pressed={period === "year"}
-                    onClick={() => {
-                      setPeriod("year");
-                      setSubId(counterpart(subId));
-                    }}
-                  >
-                    Yearly — save up to 37.5%
-                  </button>
-                </div>
                 <div className="abm-rows" role="radiogroup" aria-label="Cloud plan">
-                  {rows.map((tier) => (
+                  {CLOUD_PLANS.map((tier) => (
                     <label key={tier.id} className={"abm-row" + (tier.id === subId ? " is-picked" : "")}>
                       <input
                         type="radio"
@@ -185,32 +123,24 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         onChange={() => setSubId(tier.id)}
                       />
                       <span className="abm-row-name">
-                        {tier.label.replace(/ (yearly|monthly)$/, "")}
-                        {tier.id === "pro" || tier.id === "pro-annual" ? (
-                          <em className="abm-tag">Best value</em>
-                        ) : null}
-                        {period === "year" && tier.label.endsWith("yearly") ? (
-                          <span className="abm-row-period">per year</span>
-                        ) : null}
+                        {tier.label}
+                        {tier.best ? <em className="abm-tag">Best value</em> : null}
                       </span>
                       <span className="abm-row-price">
-                        {period === "year" ? tier.billed.replace(" billed yearly", "") : tier.big}
-                        <span className="abm-row-unit">/{period === "year" ? "yr" : "mo"}</span>
+                        {tier.monthly} · {tier.yearly}
                       </span>
-                      {tier.save ? <span className="abm-save">{tier.save}</span> : null}
                     </label>
                   ))}
                 </div>
                 <p className="abm-big">
-                  {sub.big}
-                  <span className="abm-big-unit"> {sub.bigUnit}</span>
+                  {sub.monthly.replace(" a month", "")}
+                  <span className="abm-big-unit"> a month</span>
                 </p>
+                <p className="abm-big-sub">{sub.yearly}</p>
                 <p className="abm-big-sub">{sub.credits}</p>
-                <p className="abm-big-sub">{sub.perCredit}</p>
                 <p className="abm-card-note">
-                  {sub.save ? `${sub.save} versus monthly. ` : ""}
-                  {sub.billed}. 1 credit = 10,000 characters, about 10 minutes of audio. Premium cloud voices, one
-                  chaptered M4B per book.
+                  1 credit = 10,000 characters, about 10 minutes of audio. Premium cloud voices, one chaptered M4B per
+                  book.
                 </p>
               </div>
 
@@ -231,16 +161,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         onChange={() => setPackId(tier.id)}
                       />
                       <span className="abm-row-name">{tier.label}</span>
-                      <span className="abm-row-price">{tier.big}</span>
+                      <span className="abm-row-price">{tier.price}</span>
                     </label>
                   ))}
                 </div>
                 <p className="abm-big">
-                  {pack.big}
-                  <span className="abm-big-unit"> {pack.bigUnit}</span>
+                  {pack.price.replace(" once", "")}
+                  <span className="abm-big-unit"> once</span>
                 </p>
                 <p className="abm-big-sub">{pack.credits}</p>
-                <p className="abm-big-sub">{pack.perCredit}</p>
                 <p className="abm-card-note">The same premium voices and M4B packaging as the monthly plans.</p>
               </div>
             </div>

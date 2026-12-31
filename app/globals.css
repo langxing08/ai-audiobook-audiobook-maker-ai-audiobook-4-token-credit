@@ -213,6 +213,11 @@ a:hover { color: var(--accent); }
 
 /* dropzone */
 .ss-drop {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 30px 18px;
+  text-align: center;
   background: var(--surface-alt);
   border: 2px dashed var(--line);
   border-radius: var(--radius);
@@ -220,6 +225,22 @@ a:hover { color: var(--accent); }
 }
 .ss-drop:hover { border-color: #6a5a42; }
 .ss-drop[data-over] { border-color: var(--accent); background: #413424; }
+.ss-drop-label { font-weight: 700; }
+.ss-drop-hint { color: var(--text-muted); font-size: 0.875rem; }
+.ss-drop-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: var(--accent);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-control);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+.ss-drop:hover .ss-drop-cta { background: var(--accent-line); }
 
 .ss-file {
   display: inline-flex;
@@ -314,7 +335,13 @@ a:hover { color: var(--accent); }
 
 .abm-shelf { color: var(--text-muted); font-size: 0.875rem; margin: 6px 4px 0; }
 
-.abm-chapters { list-style: none; padding: 0; margin: 14px 0 0; }
+.abm-chapters {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
 .abm-chapters li { margin: 0 0 4px; }
 .abm-chapter {
   display: flex;
@@ -581,6 +608,12 @@ a:hover { color: var(--accent); }
 .abm-progress-row { display: grid; gap: 10px; margin-top: 14px; }
 .abm-keepopen { color: var(--text-muted); }
 .abm-output { margin-top: 18px; display: grid; gap: 14px; }
+/* after a run the result sits beside the input stack, so the whole loop fits one desktop screen */
+@media (min-width: 881px) {
+  .abm-card[data-result="true"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: start; }
+  .abm-card[data-result="true"] > :not(.abm-output) { grid-column: 1; min-width: 0; }
+  .abm-card[data-result="true"] > .abm-output { grid-column: 2; grid-row: 1 / span 8; margin-top: 0; min-width: 0; padding-left: 22px; border-left: 1px solid var(--line); }
+}
 .abm-empty { color: var(--text-muted); margin: 2px 0 0; }
 .abm-summary { font-weight: 700; font-size: 1.0625rem; margin: 0; }
 .abm-chapter-row {
