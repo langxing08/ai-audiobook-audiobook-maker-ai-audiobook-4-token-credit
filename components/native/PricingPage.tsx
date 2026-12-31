@@ -169,7 +169,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   <span className="abm-big-unit"> once</span>
                 </p>
                 <p className="abm-big-sub">{pack.credits}</p>
-                <p className="abm-card-note">The same voices and packaging as the monthly plans.</p>
+                <p className="abm-card-note">Bought once — no subscription, no renewal.</p>
               </div>
             </div>
             <p className="abm-sale-note">
