@@ -362,7 +362,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
         data-state={phase}
         data-error={errorKey ? ERROR_CODES[errorKey] ?? "error" : undefined}
       >
-        <div className="abm-card">
+        <div className="abm-card" data-result={spines.length > 0 ? "true" : undefined}>
           <div className="abm-inputs">
             <div className="abm-input-col">
               <label

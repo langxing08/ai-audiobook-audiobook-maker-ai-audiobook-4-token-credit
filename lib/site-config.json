@@ -735,5 +735,8 @@
       "google_sign_in"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-F7RLELCD6J"
   }
 }
