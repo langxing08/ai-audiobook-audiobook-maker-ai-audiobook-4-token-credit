@@ -175,6 +175,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <p className="abm-sale-note">
               Cloud plans and packs open when accounts arrive. Until then the whole tool is free, in your browser.
             </p>
+            <p className="abm-card-note">
+              Planning a book? See <a href="/audiobook-maker-pricing-how-much/">how much it costs to turn a book into an audiobook</a> — credits, minutes, and where the free lane already covers you.
+            </p>
           </section>
         ) : null}
 

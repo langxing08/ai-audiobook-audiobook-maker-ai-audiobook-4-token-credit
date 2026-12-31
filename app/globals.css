@@ -37,6 +37,7 @@
   --text: #f1e7d6;
   --text-muted: #c3b29b;
   --line: #4a3d2c;
+  --line-strong: #8a7558;
   /* lamplight gold — the one accent */
   --accent: #e2a63d;
   --on-accent: #241a12;
@@ -186,11 +187,12 @@ a:hover { color: var(--accent); }
 
 .ss-field-control input[type="text"],
 .ss-field-control input[type="email"],
+.ss-field-control input:not([type]),
 .ss-field-control select,
 .ss-field-control textarea {
   width: 100%;
   background: var(--surface-alt);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   color: var(--text);
   font: inherit;
@@ -887,3 +889,13 @@ p.abm-card-sub { color: var(--text-muted); margin: -6px 0 0; font-size: 0.9375re
   .abm-tier-grid { grid-template-columns: 1fr; }
 }
 
+
+/* ---------- audiobook cost guide (/audiobook-maker-pricing-how-much/) ---------- */
+.abm-cost-box { max-width: 640px; margin-inline: auto; background: var(--surface); border-radius: var(--radius); padding: 24px; display: grid; gap: 16px; }
+.abm-cost-field { display: grid; gap: 6px; }
+.abm-cost-field > .ss-field-control { display: block; }
+.abm-cost-result { display: grid; gap: 10px; margin: 0; }
+.abm-cost-result > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.abm-cost-result dt { color: var(--text-muted); margin: 0; }
+.abm-cost-result dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; text-align: end; overflow-wrap: anywhere; }
+.abm-cost-note { color: var(--text-muted); font-size: 0.875rem; margin: 0; max-width: 72ch; }
