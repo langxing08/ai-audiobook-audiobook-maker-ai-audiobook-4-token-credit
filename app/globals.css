@@ -802,8 +802,9 @@ a:hover { color: var(--accent); }
 
 /* ---------- shared blocks ---------- */
 
-.ss-faq { display: grid; gap: 10px; max-width: 78ch; }
-.ss-faq details { background: var(--surface); border-radius: 10px; padding: 6px 18px; }
+/* No hairlines in the FAQ: cards on their own tone separate the items (space + tone), lines stay for real tables and fields. */
+.ss-faq { display: grid; gap: 10px; max-width: 78ch; border: none; }
+.ss-faq details { background: var(--surface); border: none; border-radius: 10px; padding: 6px 18px; }
 .ss-faq summary {
   cursor: pointer;
   padding: 12px 0;
