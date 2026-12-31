@@ -28,7 +28,7 @@
       "steps": [
         {
           "title": "Add your book",
-          "body": "Upload an EPUB, PDF or TXT file, or paste your text straight in. Books up to 20 MB or 300,000 characters are handled in one pass, and everything happens in your browser, so a pdf to audiobook job never sends your manuscript anywhere."
+          "body": "Upload an [EPUB](https://www.w3.org/publishing/epub33/), PDF or TXT file, or paste your text straight in. Books up to 20 MB or 300,000 characters are handled in one pass, and everything happens in your browser, so a pdf to audiobook job never sends your manuscript anywhere."
         },
         {
           "title": "Check the chapters",
@@ -70,7 +70,7 @@
     },
     {
       "question": "What is an AI audiobook?",
-      "answer": "An AI audiobook is one narrated by a synthetic voice instead of a human reader. The free voices here come from an open text-to-speech model that runs entirely in your browser; the paid plans use a stronger cloud model."
+      "answer": "An AI audiobook is one narrated by a synthetic voice instead of a human reader. The free voices here come from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an open text-to-speech model that runs entirely in your browser; the paid plans use a stronger cloud model."
     },
     {
       "question": "Who runs Audiobook Maker?",

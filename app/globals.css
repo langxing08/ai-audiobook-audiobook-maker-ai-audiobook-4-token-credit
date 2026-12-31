@@ -504,7 +504,7 @@ a:hover { color: var(--accent); }
 
 /* ---------- the tool's layout on the page ---------- */
 
-.abm-section { margin-top: 1.75rem; }
+.abm-section { margin-top: var(--ss-section); }
 .abm-card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -779,7 +779,7 @@ a:hover { color: var(--accent); }
 .abm-lead { color: var(--text); max-width: 62ch; margin: 1.1rem auto 0; text-wrap: pretty; font-size: 1.0625rem; }
 .abm-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.5rem; }
 .abm-visually-hidden-title { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
-.abm-plans { margin-top: 2.75rem; }
+.abm-plans { margin-top: var(--ss-section); }
 .abm-plans-lead { text-align: center; color: var(--text-muted); max-width: 62ch; margin: 0 auto 1.75rem; text-wrap: pretty; }
 .abm-tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; max-width: 1080px; margin: 0 auto; }
 .abm-card { background: var(--surface); border-radius: var(--radius); padding: 24px 22px; display: grid; gap: 12px; align-content: start; }
@@ -827,9 +827,12 @@ p.abm-card-sub { color: var(--text-muted); margin: -6px 0 0; font-size: 0.9375re
 .doc-hero h1 { font-family: "Petrona", Georgia, serif; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.5rem); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0 0 0.9rem; }
 .doc-lead { color: var(--text); max-width: 62ch; margin: 0; text-wrap: pretty; font-size: 1.0625rem; }
 .doc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.5rem 0 0; }
-.doc-section { margin-top: 2.5rem; }
+.doc-section { margin-top: var(--ss-section); }
 .doc-section h2 { font-family: "Petrona", Georgia, serif; font-size: 1.375rem; font-weight: 600; margin: 0 0 0.5rem; text-wrap: balance; }
 .doc-section .prose { max-width: 70ch; margin: 0; text-wrap: pretty; }
+.doc-item-points { list-style: none; padding: 0; margin: 0.5rem 0 0; display: grid; gap: 6px; }
+.doc-item-points li { position: relative; padding-left: 18px; color: var(--text-muted); text-wrap: pretty; }
+.doc-item-points li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
 .doc-items { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; gap: 1.1rem; }
 .doc-items h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.15rem; }
 .doc-items .prose { color: var(--text-muted); }

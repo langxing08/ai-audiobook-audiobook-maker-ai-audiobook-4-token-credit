@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
-type DocItem = { title: string; body: string };
+type DocItem = { title: string; body: string; points?: readonly string[] };
 type DocSection = { id: string; title: string; body?: string; items?: DocItem[] };
 
 /** Render the copy's inline `[text](href)` links. */
@@ -33,6 +33,13 @@ export function DocSections({ sections }: { sections: readonly DocSection[] }) {
                 <li key={item.title}>
                   <h3>{item.title}</h3>
                   <p className="prose">{inlineLinks(item.body)}</p>
+                  {item.points && item.points.length > 0 ? (
+                    <ul className="doc-item-points">
+                      {item.points.map((point, index) => (
+                        <li key={index}>{inlineLinks(point)}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ul>

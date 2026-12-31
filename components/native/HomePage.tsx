@@ -6,6 +6,22 @@ import AudiobookTool from "./AudiobookTool";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
+// The how-it-works figure: the plan's chapter-spine motif, drawn in code in
+// the site's palette (public/images/chapter-spines.png), shown beside the
+// steps so the long read has something to land on.
+const spinesFigure = (
+  <figure className="home-media">
+    <img
+      src="/images/chapter-spines.png"
+      alt="Illustration of a book parsed into chapters, drawn as book spines on a shelf — one spine per chapter, its width the time it takes to narrate"
+      width={1400}
+      height={760}
+      loading="lazy"
+    />
+    <figcaption>An illustration of the tool's chapter list: one spine per chapter, its width the time it takes to narrate.</figcaption>
+  </figure>
+);
+
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language ?? "en");
   const sections = content.sections ?? [];
@@ -29,7 +45,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           .map((section) => {
             if (section.id === "how-it-works") {
               return (
-                <Section key={section.id} id={section.id} title={section.title}>
+                <Section key={section.id} id={section.id} title={section.title} aside={spinesFigure}>
                   <Points
                     items={((section.steps ?? section.items) ?? []).map((item) => ({
                       title: item.title,

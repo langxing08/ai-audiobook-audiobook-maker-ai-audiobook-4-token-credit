@@ -128,7 +128,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               {/* Free — the lane that exists today */}
               <div className="abm-card abm-card-free">
                 <h3>Free</h3>
-                <p className="abm-card-sub">everything in your browser</p>
                 <p className="abm-big">
                   $0<span className="abm-big-unit"> forever</span>
                 </p>
@@ -142,7 +141,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <a className="ss-primary abm-card-action" href="/">
                   Start converting free
                 </a>
-                <p className="abm-card-note">No account, no credits, no card.</p>
+                <p className="abm-card-note">No account, no credits, no card — it all runs in your browser.</p>
               </div>
 
               {/* Cloud subscription — contract figures, on sale when accounts arrive */}

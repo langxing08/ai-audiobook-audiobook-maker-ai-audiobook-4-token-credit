@@ -12,15 +12,27 @@
       "items": [
         {
           "title": "What you give the tool",
-          "body": "Files, pasted text and settings. The free tool processes them in your browser and they are never uploaded. The paid plans send your text to the site's server to be rendered, only for that request, and it is not kept afterwards unless you save it to your account."
+          "body": "Files, pasted text and settings.",
+          "points": [
+            "Free tool: processed in your browser and never uploaded.",
+            "Paid plans: your text goes to the site's server for that one render only, and is not kept afterwards unless you save it to your account."
+          ]
         },
         {
           "title": "Account email",
-          "body": "If you buy a plan, your email is kept while your account is open, and deleted on request."
+          "body": "Only if you buy a plan.",
+          "points": [
+            "Kept while your account is open.",
+            "Deleted on request."
+          ]
         },
         {
           "title": "Payment record",
-          "body": "Checkout runs on a hosted payment page. Card details go to the payment provider and never reach this site; we keep only the record that a payment happened."
+          "body": "Checkout runs on a hosted payment page.",
+          "points": [
+            "Card details go to the payment provider and never reach this site.",
+            "We keep only the record that a payment happened."
+          ]
         }
       ]
     },
