@@ -2,7 +2,7 @@
   "title": "Audiobook Maker – Turn EPUB, PDF & Text into Audiobooks Free",
   "description": "A free audiobook maker that runs in your browser: turn an EPUB, PDF or pasted text into chapters, preview a voice, and download the audiobook as MP3. No sign-up.",
   "h1": "Audiobook Maker",
-  "heroText": "This audiobook maker turns the book you already wrote into audio you can listen to anywhere. Upload an EPUB or PDF or paste your text, hear a voice preview of your own words, and download the finished audiobook as an MP3 plus one audio file per chapter in a ZIP. It runs in your browser, your file never leaves your device, and it is free with no sign-up.",
+  "heroText": "This audiobook maker turns the book you already wrote into audio you can listen to anywhere: hear a voice preview of your own words, and download the finished audiobook as an MP3 plus one audio file per chapter in a ZIP. It runs in your browser, your file never leaves your device, and it is free with no sign-up.",
   "ctas": [
     {
       "label": "Convert my book",
@@ -45,14 +45,14 @@
       ]
     },
     {
-      "id": "start",
-      "title": "Make your audiobook now",
-      "body": "Scroll up, add your manuscript, and press the one button."
-    },
-    {
       "id": "faq",
       "title": "Questions people ask",
       "body": "The questions people ask most about making an audiobook, answered below."
+    },
+    {
+      "id": "start",
+      "title": "Make your audiobook now",
+      "body": "Scroll up, add your manuscript, and press the one button."
     }
   ],
   "faq": [
