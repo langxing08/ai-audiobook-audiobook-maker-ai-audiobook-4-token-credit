@@ -1,0 +1,30 @@
+{
+  "title": "Cookie Policy — Audiobook Maker",
+  "description": "Cookie Policy for Audiobook Maker: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Audiobook Maker. Practices change only after this page is updated.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever added, this page will name them here before they are set."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking",
+      "body": "No advertising cookies, no cross-site trackers, no profiling of the pages you read. Usage measurement, where it exists, counts events on this site only and is not joined to ad networks."
+    },
+    {
+      "id": "consent",
+      "title": "Consent and withdrawal",
+      "body": "Because only essential cookies are set, there is no banner to click through. You can clear or block any cookie in your browser settings at any time; blocking them may stop sign-in and checkout from working. Questions go through the [contact form](/contact/), and the [privacy policy](/privacy/) covers the wider picture."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-30"
+  }
+}

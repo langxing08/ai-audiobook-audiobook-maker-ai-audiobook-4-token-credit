@@ -1,0 +1,28 @@
+{
+  "title": "Contact Audiobook Maker",
+  "description": "Write to Audiobook Maker about a wrong result, a billing question, a missing feature or your data. The form on this page is the way in.",
+  "h1": "Contact Audiobook Maker",
+  "heroText": "Whatever brought you here — a result that looks wrong, a billing question, a missing feature, a request about your data — the form on this page reaches the owner directly.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "One line about what you need, plus whatever makes it checkable. If a conversion went wrong, paste the text you used and say what you expected instead. If it is about a plan or credits, say which plan. If it is about your data, say the email on the account."
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We do not narrate books with human readers, clear copyright for books you do not own the rights to, or take payments anywhere outside the site's own checkout. For anything about your plan, the [pricing page](/pricing/) and [refund policy](/refund/) answer the usual questions first."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Audiobook Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audiobook Maker"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Refunds & Cancellation – Audiobook Maker",
+  "description": "How to ask for a refund or cancel a plan on Audiobook Maker, what happens to unused cloud credits, and what to include with your request.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Purchases on Audiobook Maker are made through Stripe. If a paid plan or credit pack did not work the way this site describes, write to us through the contact form and we will review your request. Cancelling a subscription does not delete anything you already made.",
+  "ctas": [
+    {
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Every request goes through the message form on our contact page. A human reads it, not a ticket system, and the site is run by its owner directly.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address you paid with, the date of the charge, and what went wrong. If a generation failed, include the book title and roughly how far it got, so we can see which credits to return."
+        },
+        {
+          "title": "How long a review takes",
+          "body": "We reply to every message. Complex payment cases may take a few days, because the charge is handled by Stripe and we respond in line with its timelines."
+        }
+      ]
+    },
+    {
+      "id": "credits-and-cancelling",
+      "title": "Unused credits and cancelling",
+      "body": "One-time credit packs never expire, so an unused pack keeps its value. If a subscription is cancelled, the credits already paid for stay available until the end of the period you paid for.",
+      "items": [
+        {
+          "title": "Cancelling a subscription",
+          "body": "You can cancel any time from your payment settings with Stripe; the plan stays active until the paid period ends. If Stripe's controls don't cover your case, write to us through the same form and we will cancel it for you."
+        }
+      ]
+    },
+    {
+      "id": "what-refunds-cover",
+      "title": "What a refund covers",
+      "body": "Cloud generations are paid in credits, and each credit turns about 10,000 characters into a text to speech audiobook, whether the source is an epub to audiobook conversion or plain text. A charge that failed to deliver what this site promised is refundable. An honest change of mind is reviewed too, mostly by returning what went unused.",
+      "items": [
+        {
+          "title": "What we cannot refund",
+          "body": "Credits already spent on successful generations, and purchases made elsewhere. We also cannot help with material you do not have the right to convert: this site is a tool for making an audiobook from files you legitimately own, and questions about rights sit outside a payment conversation."
+        }
+      ]
+    },
+    {
+      "id": "free-path",
+      "title": "The free path has nothing to refund",
+      "body": "The text to audiobook converter that runs on your own device costs nothing and asks for no sign-in, so there is no charge, account or subscription behind it. If something in that free audiobook maker behaves unexpectedly, that is a support question rather than a billing one: send it through the contact form and it helps us fix the tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellation",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audiobook Maker"
+    }
+  }
+}
