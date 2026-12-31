@@ -1,0 +1,52 @@
+{
+  "title": "Privacy Policy – Audiobook Maker",
+  "description": "What Audiobook Maker processes: your manuscript stays in your browser on the free tool, account email is kept while your account is open, and payments stay with the provider.",
+  "h1": "Privacy policy",
+  "heroText": "This site processes what you hand it and little else. Here is exactly what that is, who touches it, and how to have it removed.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data-we-process",
+      "title": "Data we process",
+      "body": "Three categories, nothing else.",
+      "items": [
+        {
+          "title": "What you give the tool",
+          "body": "Files, pasted text and settings. The free tool processes them in your browser and they are never uploaded. The paid plans send your text to the site's server to be rendered, only for that request, and it is not kept afterwards unless you save it to your account."
+        },
+        {
+          "title": "Account email",
+          "body": "If you buy a plan, your email is kept while your account is open, and deleted on request."
+        },
+        {
+          "title": "Payment record",
+          "body": "Checkout runs on a hosted payment page. Card details go to the payment provider and never reach this site; we keep only the record that a payment happened."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs in your browser never uploads the file at all, so there is nothing stored to delete there."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "Only cookies that sign-in and checkout genuinely need. No advertising or tracking cookies. The [cookie notice](/cookies/) has the details."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and requests",
+      "body": "You can ask what is held about you, ask for it to be deleted, or withdraw consent for anything optional, by writing through the [contact form](/contact/). Say the email on your account and we will action the request directly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Audiobook Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audiobook Maker"
+    }
+  }
+}

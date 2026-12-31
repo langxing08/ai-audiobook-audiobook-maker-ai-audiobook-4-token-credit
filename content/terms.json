@@ -1,0 +1,43 @@
+{
+  "title": "Terms of Service – Audiobook Maker",
+  "description": "The terms for using Audiobook Maker: use only content you have the rights to, the tool is provided as is, and subscriptions can be cancelled at any time.",
+  "h1": "Terms of service",
+  "heroText": "The short, plain terms for using this site and buying its plans.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "What you may convert",
+      "body": "Use the tool only on books and texts you own or have the rights to use. Converting material you do not hold rights to is not allowed, and accounts doing it can be ended."
+    },
+    {
+      "id": "service-and-warranty",
+      "title": "The service, as is",
+      "body": "The tool is provided as it works today, without a guarantee of any particular result, voice quality or speed. We may change or discontinue parts of the service; if a paid plan ends entirely, unused paid credits are refunded."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, Audiobook Maker is not liable for indirect or consequential loss arising from use of the site. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancelling a plan",
+      "body": "You can cancel a subscription at any time and keep paid credits until the end of the paid period. Refunds follow the [refund policy](/refund/)."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Audiobook Maker is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any audiobook platform, retailer or brand named anywhere on this site. This site's own [privacy policy](/privacy/) and [cookie notice](/cookies/) complete these terms."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service – Audiobook Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Audiobook Maker"
+    }
+  }
+}

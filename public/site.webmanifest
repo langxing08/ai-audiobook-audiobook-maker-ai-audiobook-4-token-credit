@@ -1,0 +1,16 @@
+{
+  "name": "Audiobook Maker",
+  "short_name": "Audiobook Maker",
+  "description": "Turn an EPUB, PDF, TXT or pasted text into a chaptered audiobook in your browser. Free, no sign-up: preview the narration, then download MP3 and a chapter ZIP.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#221a12",
+  "theme_color": "#221a12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

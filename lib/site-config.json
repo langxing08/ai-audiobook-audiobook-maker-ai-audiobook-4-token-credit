@@ -1,0 +1,710 @@
+{
+  "title": "Audiobook Maker – Turn EPUB, PDF & Text into Audiobooks Free",
+  "description": "Turn an EPUB, PDF, TXT or pasted text into a chaptered audiobook in your browser. Free, no sign-up: preview the narration, then download MP3 and a chapter ZIP.",
+  "brandName": "Audiobook Maker",
+  "domain": "ai-audiobook-audiobook-maker-ai-audiobook-4-token-credit.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Audiobook Maker – Turn EPUB, PDF & Text into Audiobooks Free",
+    "description": "A free audiobook maker that runs in your browser: turn an EPUB, PDF or pasted text into chapters, preview a voice, and download the audiobook as MP3. No sign-up.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Audiobook Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:4c2fc49d4a6d2fc264e2e7847a80b2271a15ff82477087a9f4275ac60ddf0408",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Audiobook Maker Pricing – Free Browser Plans & Cloud Credits",
+    "description": "Free whole-book conversion in your browser, or cloud credits for premium voices and chaptered M4B audiobooks. Monthly plans from $6, credit packs from $12.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "e5a2f05ba967ccee540ca5f8edc14bce8300c57b5d7e8390f13bd7d1c973a667",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:fb70583cdbc020944521a632e5cb13d653838215149c0524f5a8b5c6659599cb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Audiobook Maker",
+    "description": "Write to Audiobook Maker about a wrong result, a billing question, a missing feature or your data. The form on this page is the way in.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact Audiobook Maker",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "160f6c69aebf4f539db657f662405743559bc39f51ff3e6b415c6c7e2ae1eb59",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d217185470a7aa90ba5269150657d563014a89948164c8139e8b7676ce354ffb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Audiobook Maker",
+    "description": "What Audiobook Maker processes: your manuscript stays in your browser on the free tool, account email is kept while your account is open, and payments stay with the provider.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy – Audiobook Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3575fc02f13fea81aa5a6a5ff85e3717de0fba4f35c23b12356e8941fb02932c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Audiobook Maker",
+    "description": "The terms for using Audiobook Maker: use only content you have the rights to, the tool is provided as is, and subscriptions can be cancelled at any time.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service – Audiobook Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:fee20ce14187d794f808fef2507fdf8e9cbf06ccf10d1d6c1a4e26eda6bd4e1e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Audiobook Maker",
+    "description": "Cookie Policy for Audiobook Maker: data practices, commitments, and how to reach the operator.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy – Audiobook Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:70e2a517d83346d4f9089b5e260bb6554b41bd2aec814fa2428e1ef523d2f1d8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds & Cancellation – Audiobook Maker",
+    "description": "How to ask for a refund or cancel a plan on Audiobook Maker, what happens to unused cloud credits, and what to include with your request.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds & Cancellation – Audiobook Maker",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:8e633bcf356bd264f67120063b076516d7a35005239d96631ab74dd2216d4997",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  }
+],
+  "nav": [
+  {
+    "label": "Audiobook Maker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#221a12",
+  "surface": "#2e251b",
+  "text": "#f1e7d6",
+  "accent": "#e2a63d",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "start",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.6,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#221a12",
+    "surface": "#2e251b",
+    "text": "#f1e7d6",
+    "accent": "#e2a63d",
+    "secondary": "#8fbcb0",
+    "gradient": {
+      "angle": 180,
+      "from": "#392b17",
+      "to": "#5c441f"
+    },
+    "font": "'Atkinson Hyperlegible', system-ui, sans-serif",
+    "headingFont": "'Petrona', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "one compact serif line reading as the tool's title, centred",
+    "tool": "one bounded full-width workbench card on the deep-cocoa grou",
+    "cards": "surface fill cards one tone step from the cocoa ground, no o",
+    "faq": "single-column questions that open to answers, one style site",
+    "table": "surface fills, no hairline dividers; labelled row cards on a",
+    "primary": "primary button: flat lamplight-gold #e2a63d fill, deep-cocoa",
+    "secondary": "secondary button: quiet underlined text link in parchment on",
+    "input": "text input and textarea: surface-alt #382d20 fill, 1px #4a3d",
+    "select": "select dropdown: same fill and edge as inputs, appearance:no",
+    "slider": "8px track one tone step below the surface, 24px lamplight-go",
+    "upload": "full-width drop zone inside the workbench card: surface-alt"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your manuscript already has a voice.",
+    "lede": "Turn an EPUB, PDF or pasted text into a chaptered audiobook, free, right in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "一行紧凑衬线标题，读作工具名 Audiobook Maker，居中，无眉题无徽章",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "一张全宽工作卡：左侧拖放区与粘贴框同框，Build chapters 主按钮与输入同体；分出的章节画成书脊条，试听播放器",
+        "source": "tool",
+        "capability": "audiobook-maker"
+      },
+      {
+        "type": "prose",
+        "variant": "工具正下方的短答段，阅读栏宽度",
+        "source": "tool"
+      },
+      {
+        "type": "steps",
+        "variant": "四步平实编号，文字尺寸，书脊图形随步骤点亮",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "收尾一栏一个动作，用工具自己的动词 Build your audiobook，锚回 #tool",
+                "source": "start"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "栏宽实拍插图：深夜写作者戴耳机听书稿，暖光照片压在深可可底上，署名小字",
+                "source": "start"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "单列问题点开显答案",
+        "source": "faq"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑标题读作页名 Pricing，配一条月付/年付切换线，无眉题",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "Free 列：安静描边卡，$0，列出浏览器车道给什么，描边注册按钮",
+                  "source": "plans"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "分组行的对比表，推荐列着色，手机转带标签的行卡",
+          "source": "comparison"
+        },
+        {
+          "type": "faq",
+          "variant": "单列问题点开显答案：订阅分钟每月重置、包分钟永不过期、取消保留到期末",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "一行紧凑标题读作页名 Contact Audiobook Maker",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "variant": "安静的阅读栏：哪些忙帮不上",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "audiobook-maker",
+    "title": "Audiobook Maker",
+    "jtbd": "Parse an uploaded EPUB, PDF or TXT file (or pasted text) into chapters, preview the visitor's own text with a chosen voice in the browser, then synthesize the full audiobook on the visitor's device as a downloadable MP3 plus a chapter ZIP.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Your book file",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "an EPUB, PDF or TXT manuscript, up to roughly 20 MB"
+        }
+      },
+      {
+        "id": "text",
+        "kind": "text",
+        "label": "…or paste your text here",
+        "placeholder": "Paste a chapter or your whole draft…",
+        "multiline": true
+      },
+      {
+        "id": "voice",
+        "kind": "select",
+        "label": "Voice",
+        "options": [
+          {
+            "value": "af_heart",
+            "label": "Heart (warm, female)"
+          },
+          {
+            "value": "af_bella",
+            "label": "Bella (bright, female)"
+          },
+          {
+            "value": "am_michael",
+            "label": "Michael (steady, male)"
+          },
+          {
+            "value": "bm_george",
+            "label": "George (deep, British male)"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Your audiobook",
+      "description": "The parsed chapter list rendered as chapter spines with durations; a per-chapter preview player; the full audiobook as a downloadable MP3 plus a chapter ZIP, built on the visitor's device"
+    },
+    "acceptance": [
+      {
+        "id": "chapters-from-text",
+        "given": {
+          "text": "Chapter One\nThe old lighthouse keeper rose before dawn.\n\nChapter Two\nThe storm arrived on a Tuesday."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Chapter One"
+          },
+          {
+            "kind": "contains",
+            "value": "Chapter Two"
+          },
+          {
+            "kind": "contains",
+            "value": "2 chapters"
+          }
+        ]
+      },
+      {
+        "id": "no-chapter-headings",
+        "given": {
+          "text": "A single passage with no chapter headings at all."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "1 chapter"
+          }
+        ]
+      },
+      {
+        "id": "unusable-file",
+        "given": {
+          "text": "sample text"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "doesn't look like a book we can read"
+          }
+        ],
+        "files": {
+          "source": {
+            "name": "contract.epub",
+            "mimeType": "application/epub+zip",
+            "base64": "dGhpcyBpcyBub3QgYSB6aXAgYXJjaGl2ZSBhdCBhbGw="
+          }
+        },
+        "expectedState": "error"
+      },
+      {
+        "id": "full-render-offers",
+        "given": {
+          "text": "Chapter One\nIt began at dawn."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Download MP3"
+          },
+          {
+            "kind": "contains",
+            "value": "Download chapter ZIP"
+          },
+          {
+            "kind": "contains",
+            "value": "Listen to a preview"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The free lane runs entirely in the visitor's browser using kokoro-js (WebGPU/WASM); the uploaded file and pasted text never leave the device. Each cloud audio minute (credit = 10,000 characters ≈ 10 m"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Parse an uploaded EPUB, PDF or TXT file (or pasted text) into chapters, preview the visitor's own text with a chosen voice in the browser, then synthesize the full audiobook on the visitor's device as a downloadable MP3 plus a chapter ZIP."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"],"reviewPricing":true},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "6f3001593b2b2c0456cb103e491e60e8d4cc4c7d9a3477f2834fba8f2d0ef0e0",
+  "assetPlan": [
+  {
+    "path": "/images/entities/runs-on.svg",
+    "subject": "Runs on",
+    "purpose": "",
+    "alt": "Runs on",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Runs on",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/voices.svg",
+    "subject": "Voices",
+    "purpose": "",
+    "alt": "Voices",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Voices",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/finished-file.svg",
+    "subject": "Finished file",
+    "purpose": "",
+    "alt": "Finished file",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Finished file",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/credits.svg",
+    "subject": "Credits",
+    "purpose": "",
+    "alt": "Credits",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Credits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#221a12;\n  --surface:#2e251b;\n  --surface-alt:#382d20;\n  --text:#f1e7d6;\n  --text-quiet:#cdbfa6;\n  --accent:#e2a63d;\n  --on-accent:#241a12;\n  --secondary:#8fbcb0;\n  --line:#4a3d2c;\n  --radius:10px;\n  --radius-lg:16px;\n}\nhtml{background:var(--background);color:var(--text);}\nbody{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;font-size:17px;line-height:1.6;}\nh1,h2,h3,.ss-display{font-family:'Petrona',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}\n.ss-header,.ss-footer{background:var(--background);}\na{color:var(--accent);}\n \nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius);min-height:48px;font-weight:700;transition:background 150ms cubic-bezier(0.3,0,0.2,1);}\nbutton.ss-primary:hover{background:#edb552;}\nbutton.ss-primary:active{background:#c9922e;}\nbutton.ss-primary[aria-disabled=\"true\"],button.ss-primary:disabled{background:var(--accent);opacity:.45;cursor:not-allowed;}\nbutton.ss-primary[aria-disabled=\"true\"]:hover,button.ss-primary:disabled:hover{background:var(--accent);}\n \nbutton.ss-secondary{background:transparent;color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:44px;}\nbutton.ss-secondary:hover{color:var(--accent);}\n \ninput,textarea{background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;}\ninput:hover,textarea:hover{border-color:#6a5a42;}\ninput:disabled,textarea:disabled{opacity:.5;cursor:not-allowed;}\n \nselect{appearance:none;background:var(--surface-alt);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:10px 36px 10px 12px;min-height:44px;}\nselect:hover{border-color:#6a5a42;}\nselect:disabled{opacity:.5;cursor:not-allowed;}\n \ninput[type=\"range\"]{accent-color:var(--accent);height:24px;background:transparent;}\ninput[type=\"range\"]::-webkit-slider-runnable-track{height:8px;background:var(--surface);border-radius:4px;}\ninput[type=\"range\"]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-8px;background:var(--accent);border:2px solid var(--on-accent);border-radius:50%;}\n \ninput:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n \n.ss-drop{background:var(--surface-alt);border:2px dashed var(--line);border-radius:var(--radius);transition:border-color 150ms,background 150ms;}\n.ss-drop:hover{border-color:#6a5a42;}\n.ss-drop.is-over{border-color:var(--accent);background:#413424;}\n \n.ss-play[aria-pressed=\"true\"]{border-color:var(--accent);color:var(--accent);}\n \n.spine-bar{background:var(--surface);border-radius:3px;}\n.spine-bar.is-done{background:var(--accent);}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
+  "qualityData": {"cloudUploads":true,"retentionDays":0,"donation":false,"uploadNotice":{"notice":"Uploaded files are used for this job only and deleted when it finishes.","optOut":""}},
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "audiobook-maker"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Petrona:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Audiobook Maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds & Cancellation",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Audiobook Maker is an independent site run by its owner. The free lane runs in your browser and never uploads your manuscript; cloud minutes send your input to our server. Conversions are provided as a tool, not as narration or publishing advice."
+}

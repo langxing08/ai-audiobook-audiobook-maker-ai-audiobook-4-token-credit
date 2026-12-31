@@ -1,0 +1,80 @@
+name = "ai-audiobook-audiobook-maker-ai-audiobook"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-2f804a88-b9a-ai-audiobook-au.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+
+[env.preview]
+name = "ai-audiobook-audiobook-maker-ai-audiobook-preview"
+workers_dev = true
+
+# This site's own D1: contact storage now; accounts and orders when the
+# owner turns sign-in and selling on.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "audiobook-maker-preview"
+database_id = "9210903c-327a-4568-b778-0737a786f803"
+migrations_dir = "migrations"
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-2f804a88-b9a-ai-audiobook-au.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_2f804a88-b9a"
+
+[env.production]
+name = "ai-audiobook-audiobook-maker-ai-audiobook"
+workers_dev = true
+
+# This site's own production D1 (isolated from the preview's data).
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "audiobook-maker-production"
+database_id = "bf5b4b3c-bf49-4d0c-94eb-a93b11b4109a"
+migrations_dir = "migrations"
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-2f804a88-b9a-ai-audiobook-au.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_2f804a88-b9a"
