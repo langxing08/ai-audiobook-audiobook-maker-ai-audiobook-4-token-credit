@@ -101,6 +101,22 @@
       "lastModified": "2026-12-30"
     },
     {
+      "path": "/audiobook-maker-pricing-how-much/",
+      "contentKey": "audiobook-maker-pricing-how-much",
+      "title": "Audiobook Maker Pricing: How Much It Costs to Turn a Book Into an Audiobook",
+      "description": "How much an AI audiobook maker costs: what the free tier includes, how credit packs and monthly plans are priced, and when upgrading to paid credits is worth it.",
+      "index": true,
+      "canonical": "/audiobook-maker-pricing-how-much/",
+      "navLabel": "What an audiobook costs",
+      "routeCompositionRequired": true,
+      "routeArchetype": "article_guide",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-30"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Audiobook Maker",
@@ -698,6 +714,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "What an audiobook costs",
+          "href": "/audiobook-maker-pricing-how-much/"
         },
         {
           "label": "Contact",
