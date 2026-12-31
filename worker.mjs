@@ -261,6 +261,22 @@ export default {
 // state for that instead of pretending work happened.
 // ---------------------------------------------------------------------------
 
+// The measurement kit's server-only event names: only the Worker itself
+// writes these (rows with evs_<16 hex> ids, after a real checkout creation or
+// a verified payment/refund). POST /api/_site/events refuses them with 400
+// and stores nothing, and no page code may send them.
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_expired",
+  "payment_failed",
+]);
+
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+
 function apiJson(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -331,6 +347,57 @@ async function handleApiRequest(request, env, ctx) {
     } catch (error) {
       console.warn("contact-store-failed:", error?.message ?? error);
       return apiJson({ error: "storage_unavailable" }, 500);
+    }
+  }
+
+  // POST /api/_site/events — the measurement kit's store (D1 shipsite_events,
+  // migration 0005). Browser rows take evt_<16 hex> ids. The server-only
+  // names are refused with 400 and nothing is stored: only the Worker's own
+  // server-side writes use evs_<16 hex> ids, so no page can forge them.
+  // Aggregate events keep no identifiers: a sid that is not 16 hex is stored
+  // as empty. No deletion trigger — the 90-day purge is a separate job that
+  // needs the owner's explicit consent.
+  if (path === "/api/_site/events" && method === "POST") {
+    if (!env.DB) return apiJson({ error: "storage_unavailable" }, 503);
+    let body;
+    try { body = await request.json(); } catch { return apiJson({ error: "bad_request" }, 400); }
+    const items = Array.isArray(body?.events) ? body.events : Array.isArray(body) ? body : [body];
+    if (!items.length || items.length > 25) return apiJson({ error: "bad_request" }, 400);
+    const probe = request.headers.get("x-shipsite-probe") === "1" || request.headers.get("x-shipsite-qa-visit") === "1";
+    const occurredAt = new Date().toISOString();
+    const bytes = new Uint8Array(8);
+    const rows = [];
+    for (const item of items) {
+      const name = typeof item?.name === "string" ? item.name.trim() : "";
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return apiJson({ error: "bad_request" }, 400);
+      if (SERVER_ONLY_EVENT_NAMES.has(name)) return apiJson({ error: "server_only_event" }, 400);
+      const rawPath = typeof item?.path === "string" ? item.path : "/";
+      const pagePath = rawPath.startsWith("/") ? rawPath.split("?")[0].slice(0, 512) : "/";
+      const sid = typeof item?.sid === "string" && /^[0-9a-f]{16}$/.test(item.sid) ? item.sid : "";
+      const rawProps = item?.props && typeof item.props === "object" && !Array.isArray(item.props) ? item.props : {};
+      const props = {};
+      for (const [key, value] of Object.entries(rawProps)) {
+        if (Object.keys(props).length >= 16) break;
+        if (!/^[a-zA-Z0-9_.]{1,64}$/.test(key)) continue;
+        if (typeof value === "string") { if (value.length <= 200) props[key] = value; }
+        else if (typeof value === "number" && Number.isFinite(value)) props[key] = value;
+        else if (typeof value === "boolean") props[key] = value;
+      }
+      if (probe) props.probe = 1;
+      crypto.getRandomValues(bytes);
+      const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      rows.push([id, name, pagePath, JSON.stringify(props), occurredAt, sid]);
+    }
+    try {
+      await env.DB.batch(
+        rows.map((row) => env.DB
+          .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+          .bind(...row)),
+      );
+      return apiJson({ ok: true, stored: rows.length });
+    } catch (error) {
+      console.warn("events-store-failed:", error?.message ?? error);
+      return apiJson({ error: "storage_unavailable" }, 503);
     }
   }
 

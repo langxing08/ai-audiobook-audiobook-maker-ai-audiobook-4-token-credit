@@ -34,6 +34,29 @@ import {
   type ChapterResult,
   type TTS,
 } from "./audiobook/engine";
+import { track } from "@/lib/shipsite-events";
+
+// One helper for the site's own measurement moments. The kit already reports
+// page_view, task_start, task_complete, task_error, export and cta_click; the
+// plan's preview moments go through here, each only when it happens. The
+// server-only event names (purchase included) are never sent from a page.
+const SERVER_ONLY_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_expired",
+  "payment_failed",
+]);
+
+function trackPlanEvent(
+  name: string,
+  props: Record<string, string | number | boolean> = {},
+): void {
+  if (!SERVER_ONLY_EVENT_NAMES.has(name)) track(name, props);
+}
+
 
 const SAMPLE_TEXT =
   "Chapter One\nThe old lighthouse keeper rose before dawn.\n\nChapter Two\nThe storm arrived on a Tuesday.";
@@ -674,9 +697,15 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
       <audio
         ref={previewRef}
         hidden
-        onPlay={() => setPreviewPlaying(true)}
+        onPlay={() => {
+          setPreviewPlaying(true);
+          trackPlanEvent("preview_play", { voice, speed });
+        }}
         onPause={() => setPreviewPlaying(false)}
-        onEnded={() => setPreviewPlaying(false)}
+        onEnded={() => {
+          setPreviewPlaying(false);
+          trackPlanEvent("preview_complete");
+        }}
       />
     </section>
   );
