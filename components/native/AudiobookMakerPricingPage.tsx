@@ -197,6 +197,9 @@ export default function AudiobookMakerPricingPage({ route, content, config }: Na
                 <li key={line}>{line}</li>
               ))}
             </ul>
+            <p>
+              Want the whole free path walked through end to end? <a href="/how-to-make-an-audiobook/">How to make an audiobook</a> takes a book through this same engine, step by step.
+            </p>
           </Section>
         ) : null}
 

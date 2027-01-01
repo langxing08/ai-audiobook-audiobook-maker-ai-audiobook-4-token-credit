@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
 import AudiobookMakerPricingPage from "./AudiobookMakerPricingPage";
+import HowToMakeAnAudiobookPage from "./HowToMakeAnAudiobookPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
   "/audiobook-maker-pricing-how-much/": AudiobookMakerPricingPage,
+  "/how-to-make-an-audiobook/": HowToMakeAnAudiobookPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,

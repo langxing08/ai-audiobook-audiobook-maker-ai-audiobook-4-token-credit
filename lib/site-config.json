@@ -223,6 +223,17 @@
       "copyContractRef": "copy:8e633bcf356bd264f67120063b076516d7a35005239d96631ab74dd2216d4997",
       "verdict": "not_applicable",
       "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/how-to-make-an-audiobook/",
+      "contentKey": "how-to-make-an-audiobook",
+      "role": "guide",
+      "title": "How to Make an Audiobook: Free Step-by-Step Guide",
+      "description": "Learn how to make an audiobook in six steps: prepare your manuscript, choose a voice, and render it chapter by chapter free in your browser, no sign-up.",
+      "index": true,
+      "navLabel": "Make an audiobook",
+      "lastModified": "2027-01-01",
+      "canonical": "/how-to-make-an-audiobook/"
     }
   ],
   "nav": [
@@ -233,6 +244,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Make an audiobook",
+      "href": "/how-to-make-an-audiobook/"
     }
   ],
   "navGroups": [],

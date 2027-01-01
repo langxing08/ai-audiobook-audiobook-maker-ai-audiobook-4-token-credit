@@ -1,0 +1,122 @@
+{
+  "title": "How to Make an Audiobook: Free Step-by-Step Guide",
+  "description": "Learn how to make an audiobook in six steps: prepare your manuscript, choose a voice, and render it chapter by chapter free in your browser, no sign-up.",
+  "h1": "How to Make an Audiobook",
+  "heroText": "An audiobook is your book read aloud, chapter by chapter, as audio a listener can play anywhere. This guide walks through how to make an audiobook in six steps: prepare a clean manuscript, choose your narration, render it free in your browser with the Audiobook Maker, listen back and adjust, then export the finished files. No sign-up, no software to install.",
+  "ctas": [
+    {
+      "label": "Open the audiobook maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what paid plans add",
+      "href": "/audiobook-maker-pricing-how-much/"
+    },
+    {
+      "label": "Ask a question",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-an-audiobook",
+      "title": "What an audiobook is",
+      "body": "An audiobook is a narrated audio version of a book: the same words you wrote, read aloud and saved as sound files a listener plays on a phone, in a car, or on a dedicated player. Nothing about the text changes — what changes is the medium. A reader who listens gets your story or your argument through their ears instead of their eyes.\n\nGood audiobooks are organised exactly like the printed book, one chapter at a time. Each chapter becomes its own piece of audio, and players use those chapter boundaries to let listeners skip ahead, pick up where they left off, and see sensible titles in their playlist instead of one enormous unnamed file. That chapter structure is why most of the steps below are about your manuscript's headings before they are ever about audio.\n\nTwo broad routes exist. A human narrator — you or someone you hire — reads the book into a microphone. Or a text-to-speech voice does the reading, which is how learning how to make an audiobook becomes something you can finish in an afternoon rather than a month of studio sessions. The rest of this guide follows the second route, because it is the one this site's free tool does for you, but the preparation steps apply to both."
+    },
+    {
+      "id": "prepare-manuscript",
+      "title": "Step 1: Prepare a clean manuscript",
+      "body": "Every problem you fix now is a problem you never hear in the finished audio. A narrator, human or synthetic, reads what is actually on the page — so the page should say exactly what you want spoken.",
+      "items": [
+        {
+          "title": "Fix the typos and the read-aloud traps",
+          "body": "Run your usual spelling and grammar pass first. Then read a few pages aloud yourself, because the ear catches things the eye forgives. Look for: stray markup or comment notes left from editing; numbers written in ways you would not say them; abbreviations a voice will spell out letter by letter; and character names spelled two ways. If your text came from a scanned PDF, check that the characters survived the scan — garbled OCR text produces garbled narration."
+        },
+        {
+          "title": "Split the text into chapters",
+          "body": "Make sure every chapter starts with a clear heading like \"Chapter 4 — The Long Crossing\". The maker uses those headings to split your book into separate audio files, so a book with clean chapter headings converts cleanly and a book without them tends to convert as one run-on block. Remove anything you would not want narrated: the table of contents, image captions meant only for print, and footnotes at the bottom of pages. If a chapter is very long, consider splitting it at a natural scene break — shorter chapters are easier to preview and re-render."
+        },
+        {
+          "title": "A before-and-after example",
+          "body": "Before: \"Ch. 4 — The Long Crossing (see draft notes) ... they sailed approx. 12 km.\" After: \"Chapter 4 — The Long Crossing ... they sailed about twelve kilometres.\" The first version would have the voice stumble over the note in brackets, spell out \"approx.\", and read \"12 km\" as an unpredictable jumble. The second reads naturally. That is the whole standard: if you would not say it aloud exactly as written, rewrite it before converting."
+        }
+      ]
+    },
+    {
+      "id": "choose-narration",
+      "title": "Step 2: Choose your narration",
+      "body": "You have two honest choices for the voice, and the right one depends on your book, your budget and your timeline.",
+      "items": [
+        {
+          "title": "Record your own voice",
+          "body": "Reading the book yourself gives it your cadence and is the traditional route. It demands a quiet room, a decent microphone, free recording software, and many hours: a full-length novel is a long book to read out loud even once, and you will re-record passages. It suits memoirs, poetry and books where the author's own voice is part of the appeal. It is also the only route if you want a performance — different voices per character, deliberate dramatic pauses — that today's speech synthesis does not attempt."
+        },
+        {
+          "title": "Turn the text into speech with an AI voice",
+          "body": "A text-to-speech engine reads your manuscript in a built-in voice, which is how most self-published authors now produce a listenable edition quickly and at no cost. The trade-offs are real: the narration is even and clear rather than acted, and every character sounds like the same narrator. For non-fiction, genre fiction and first audio editions, that trade is usually worth it. The Audiobook Maker on this site takes this route — you can preview the built-in voices on your own text before committing, and the free tier renders the whole book at no charge."
+        }
+      ]
+    },
+    {
+      "id": "make-the-audio",
+      "title": "Step 3: Make the audio in your browser",
+      "body": "This is the step the site exists for, and it happens entirely on your own device. Open the [audiobook maker](/), add your book as an EPUB or PDF, or simply paste text, pick one of the built-in voices, and render chapter by chapter. There is no sign-up: the tool runs in your browser, so nothing about the process asks you for an account, and your text is not uploaded anywhere. When the render finishes, the download is an MP3 together with a ZIP that keeps each chapter as its own file.",
+      "items": [
+        {
+          "title": "Worked example: one chapter, start to finish",
+          "body": "Take a cleaned chapter of about 1,800 characters — call it \"Chapter 1 — The Lighthouse Keeper\". Paste it into the text box (or drop the EPUB and let the headings split it), then open a voice preview and audition two or three built-in voices on the chapter's opening paragraph. Settle on one, render that chapter, and check the output: the download gives you an MP3 for the chapter — roughly ten minutes of audio per ten thousand characters, so this one runs a little under two minutes. Verify it honestly: play the file back and confirm the first spoken sentence matches the first sentence of your manuscript, and that the chapter ends where the text ends, not mid-paragraph. That is the whole loop — input, voice, render, check — and the full book is just that loop repeated per chapter, with the finished files arriving as one MP3 plus a chapter ZIP."
+        },
+        {
+          "title": "Limitations to expect",
+          "body": "The free browser tier handles books up to 20 MB or 300,000 characters — a comfortably full-length novel. It makes no promise about rendering speed, because the work happens on your device and a faster machine finishes sooner. The output format is MP3 plus a chapter ZIP; a single chaptered M4B file is a paid cloud option, covered under Step 6 below. And the narration is one consistent voice reading your words — it is narration, not a performance with per-character acting."
+        },
+        {
+          "title": "If something sounds off",
+          "body": "If chapters come out merged or wrongly split, the headings are the culprit: go back to Step 1 and give every chapter a clean heading, then re-upload. If a passage from a PDF narrates gibberish, the scan's text layer is damaged — paste that chapter in as text instead. If a word is consistently mispronounced, spell it the way it sounds. If you dislike the pacing, preview a different built-in voice on the same chapter; you never need to re-render the whole book to change one chapter. Once a chapter checks out, render the rest: this is the core of how to make an audiobook without a studio — chapter by chapter, checking as you go."
+        }
+      ]
+    },
+    {
+      "id": "listen-and-adjust",
+      "title": "Step 4: Listen back and adjust",
+      "body": "Before you render the entire book, live with a chapter or two. Put the preview MP3s on your phone and listen the way a real listener would — on earbuds, at normal volume, ideally while doing something else. You are listening for three things.\n\nFirst, comprehension: does every sentence come through cleanly, including numbers, names and any technical terms? Second, flow: are there places where a heading, a list or a line of dialogue reads awkwardly enough that you would rewrite it? If so, that is a manuscript edit, not an audio one — fix the text and re-render that chapter. Third, the voice itself: if the pacing feels too brisk for dense non-fiction or too slow for dialogue-heavy scenes, audition a different built-in voice on the same chapter. Changing your mind costs one chapter's re-render, which is exactly why the tool lets you adjust voice or pacing per chapter before committing to the full render.\n\nA practical habit: check the opening and closing ten seconds of each finished chapter. The start should match your manuscript's first line and the end should not clip the last word. When a chapter passes that check, leave it alone and move on. Two or three chapters is usually enough to trust the settings — at that point you can render the remainder in one sitting."
+    },
+    {
+      "id": "export-and-publish",
+      "title": "Step 5: Export the finished files",
+      "body": "Render the remaining chapters with the voice and settings you settled on, then download the results. You get the MP3 audio plus a ZIP with each chapter as its own file, named by chapter, ready to drop into any player or folder. Keep a copy of both the audio and the final manuscript together in one archive — if you ever revise the book, that pairing is what lets you regenerate only the changed chapters.\n\nFrom there, the files are yours to use however you like: share them directly with readers and newsletter subscribers, host them on your own site, or take them to an audiobook distribution platform. Distribution platforms set their own submission specifications — some want specific formats, bitrates or single-file packaging — so check a platform's requirements before you commit to one. If your chosen store expects one chaptered M4B audiobook file rather than a folder of MP3s, that single-file M4B output is available on the paid cloud plans rather than in the browser: the [pricing page](/audiobook-maker-pricing-how-much/) shows exactly what each plan adds, including M4B packaging, longer books and faster rendering. The free tier, meanwhile, always produces the chaptered MP3 and ZIP at no cost.\n\nThat is the complete process. Clean manuscript, chosen narration, chapter-by-chapter rendering with a check after each, then export — how to make an audiobook from a finished manuscript in an afternoon, starting right in your browser."
+    },
+    {
+      "id": "at-a-glance",
+      "title": "The six steps at a glance",
+      "body": "A short recap you can work from:\n\n1. **Prepare the manuscript** — fix typos and read-aloud traps, and give every chapter a clean heading.\n2. **Choose the narration** — record it yourself, or use a built-in AI voice.\n3. **Render** — upload or paste into the browser maker, pick a voice, convert chapter by chapter, no sign-up.\n4. **Check** — preview a chapter or two on real earbuds, adjust voice or text, re-render only what changed.\n5. **Export** — download the MP3 and the chapter ZIP.\n6. **Share or publish** — distribute the files yourself, or check your platform's specs and step up to the paid cloud M4B if it needs one.\n\nSteps 3 to 5 happen inside the free tool on this site, on your own device."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How much does it cost to make an audiobook here?",
+      "answer": "The free plan costs nothing and has no sign-up: the whole conversion runs in your browser and you download an MP3 plus a chapter ZIP at no charge. You only ever pay if you want the paid cloud plans, which add premium voices, a single chaptered M4B file, longer books and faster rendering."
+    },
+    {
+      "question": "How long does the browser tool take on a full book?",
+      "answer": "It depends on your device, because the free tier renders on your own machine rather than our servers — a faster computer finishes sooner, and there is deliberately no speed promise attached to the free plan. Working chapter by chapter keeps the wait predictable: you always have finished chapters in hand while the rest render. If speed matters, that is what the paid cloud plans are for."
+    },
+    {
+      "question": "What is the M4B single-file option?",
+      "answer": "M4B is the audiobook file format that carries a whole book as one file with chapter markers built in — the packaging many storefronts and players expect. The free browser tier produces an MP3 plus a chapter ZIP instead; one chaptered M4B audiobook per book is produced by the paid cloud plans, where rendering happens on the server. The pricing page lists which plans include it."
+    },
+    {
+      "question": "What is an AI audiobook?",
+      "answer": "An AI audiobook is one narrated by a text-to-speech voice rather than a human reader: software reads your manuscript aloud and saves the result as audio. The narration is clear and consistent, with one voice throughout rather than acted performances per character. This site's free tier uses an open-source speech model that runs entirely in your browser, which is why the conversion costs nothing and your text never leaves your device."
+    },
+    {
+      "question": "Does my book get uploaded anywhere?",
+      "answer": "Not on the free tier. The conversion runs in your browser on your own device, so your manuscript stays with you — no account, no upload, no copy on a server. Only the paid cloud plans render on a server, which is also what makes their faster speeds and M4B output possible."
+    },
+    {
+      "question": "Can I hear a voice before converting the whole book?",
+      "answer": "Yes. The tool previews the built-in voices on your own text, so you can audition them on a paragraph of your actual manuscript and re-render a single chapter any time you change your mind — you never have to convert the whole book just to hear how a voice sounds."
+    }
+  ]
+}
