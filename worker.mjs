@@ -334,6 +334,37 @@ async function handleApiRequest(request, env, ctx) {
     }
   }
 
+  // POST /api/_site/events — the measurement kit's own delivery endpoint.
+  // Accepts only the kit's shape (name, path, props as flat tags, sid) and
+  // stores it in D1, so funnel measurement (visit, used tool, got result,
+  // saw pricing, clicked buy) actually lands server-side. Never sign-up
+  // gated, and the body never carries book content.
+  if (path === "/api/_site/events" && method === "POST") {
+    let body;
+    try { body = await request.json(); } catch { return apiJson({ error: "bad_request" }, 400); }
+    const name = typeof body?.name === "string" ? body.name : "";
+    const eventPath = typeof body?.path === "string" ? body.path : "";
+    if (!/^[a-z0-9_]{1,64}$/i.test(name)) return apiJson({ error: "bad_request" }, 400);
+    if (!eventPath.startsWith("/") || eventPath.length > 256) return apiJson({ error: "bad_request" }, 400);
+    const sid = typeof body?.sid === "string" && body.sid.length <= 64 ? body.sid : null;
+    const props = body?.props;
+    if (props != null && (typeof props !== "object" || Array.isArray(props))) {
+      return apiJson({ error: "bad_request" }, 400);
+    }
+    let propsJson = "{}";
+    try { propsJson = JSON.stringify(props ?? {}).slice(0, 512); } catch { /* keep {} */ }
+    try {
+      await env.DB
+        .prepare("INSERT INTO shipsite_events (id, name, path, sid, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(crypto.randomUUID(), name, eventPath, sid, propsJson, new Date().toISOString())
+        .run();
+      return apiJson({ ok: true });
+    } catch (error) {
+      console.warn("event-store-failed:", error?.message ?? error);
+      return apiJson({ error: "storage_unavailable" }, 500);
+    }
+  }
+
   // Payments: sales are closed at launch, and no payment account is bound.
   // Checkout and portal refuse honestly; the webhook verifies signatures
   // first and never writes on an unverifiable event.

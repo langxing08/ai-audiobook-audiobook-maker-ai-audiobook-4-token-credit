@@ -689,7 +689,13 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
               </>
             ) : null}
             {phase === "success" && (
-              <p className="abm-note">{t.cloudTeaser} {t.cloudUnavailable}</p>
+              <>
+                <p className="abm-note">{t.cloudTeaser} {t.cloudUnavailable}</p>
+                <p className="abm-note">
+                  {t.feedbackAsk}{" "}
+                  <a className="ss-quietlink" href="/contact/">{t.feedbackLink}</a>
+                </p>
+              </>
             )}
             {(phase === "success" || phase === "result") && (
               <p className="abm-resetrow">

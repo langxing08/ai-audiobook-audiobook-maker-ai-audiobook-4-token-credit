@@ -2,7 +2,7 @@
   "title": "Audiobook Maker Pricing – Free Browser Plans & Cloud Credits",
   "description": "Free whole-book conversion in your browser, or cloud credits for premium voices and chaptered M4B audiobooks. Audiobook Maker's paid plans and credit packs are coming soon — every plan and price is listed here.",
   "h1": "Audiobook Maker pricing",
-  "heroText": "The free tier already does the whole job in your browser. These plans buy cloud rendering instead, with room for longer books.",
+  "heroText": "Pro is $6 a month — or $45 a year, billed yearly — for 150 cloud-rendered credits. Studio is $14 a month, or $129 a year billed yearly, for 450. Packs are $12 for 100 credits or $30 for 300, paid once. The free tier already does the whole job in your browser, and nothing on this page charges you today: the paid plans are coming soon.",
   "ctas": [
     {
       "label": "Start converting free",
@@ -26,14 +26,23 @@
           "body": "Whole-book conversion with no sign-up. Books up to 20 MB or 300,000 characters, voice previews, and a download of an MP3 plus a chapter ZIP. The file never leaves your device. The quiet route here is simply to [start using the tool](/)."
         },
         {
-          "title": "Cloud plans — Pro and Studio",
-          "body": "Premium cloud voices and one chaptered M4B audiobook per book. Credits are spent by the length of your text; the FAQ below spells out what one credit covers. Monthly credits reset each month and you can cancel anytime. Pro: $6 a month, or $45 a year billed yearly — 150 credits a month. Studio: $14 a month, or $129 a year billed yearly — 450 credits a month. Pro is the best value for a first book."
+          "title": "Pro — $6 a month",
+          "body": "$6 a month, or $45 a year billed yearly — 150 credits a month. Premium cloud voices and one chaptered M4B audiobook per book; the FAQ below spells out what one credit covers. The best value for a first book. Coming soon — nothing is charged today."
+        },
+        {
+          "title": "Studio — $14 a month",
+          "body": "$14 a month, or $129 a year billed yearly — 450 credits a month. The same premium cloud voices and M4B packaging, sized for a busy month or a long book. Coming soon — nothing is charged today."
         },
         {
           "title": "Credit packs — bought once",
           "body": "The same premium voices and M4B packaging, bought once for a single book or a busy month. Credits never expire. 100 credits for $12 once; 300 credits for $30 once."
         }
       ]
+    },
+    {
+      "id": "sample",
+      "title": "Hear a render before you pay",
+      "body": "A sample of the paid outcome, made the way the plans would make it: press once and this page renders a short CC0 demo text with the tool's own engine, in your browser. Nothing is uploaded and nothing is charged."
     },
     {
       "id": "comparison",
@@ -85,7 +94,7 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "How the credits work, in plain terms."
+      "body": "How the credits work, and where refunds and cancellations stand today."
     }
   ],
   "faq": [
@@ -98,8 +107,12 @@
       "answer": "Monthly plan credits reset at the start of each cycle; unused ones do not carry over. Credits from one-time packs never expire and stay on your account until used."
     },
     {
-      "question": "How do I cancel, and what happens to my credits?",
-      "answer": "The plans are not on sale yet, so there is nothing to cancel today. When they open, you cancel from your account at any time and keep the credits you have already paid for until the end of the paid period. Refunds follow the [refund policy](/refund/)."
+      "question": "Can I get a refund?",
+      "answer": "Nothing is charged today, so there is nothing to refund: the free tier costs $0 and the paid plans and packs are not on sale yet. When paid plans open, the owner decides the refund terms and publishes them on this page before checkout exists; until then no refund promise is made. The [refund policy](/refund/) explains how a request would be reviewed."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "There is nothing to cancel today: the free tier needs no account and no card is on file, because nothing is charged. When paid plans open, the owner decides the cancellation terms, and they will be stated on this page before you can buy anything."
     },
     {
       "question": "How is payment handled?",

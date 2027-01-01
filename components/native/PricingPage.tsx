@@ -6,6 +6,8 @@
 import { useState } from "react";
 import { Section, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import PricingSample from "./PricingSample";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 
 type CloudPlan = {
@@ -59,9 +61,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const pack = PACKS.find((tier) => tier.id === packId) ?? PACKS[0];
   const sections = content.sections ?? [];
   const plansSection = sections.find((section) => section.id === "plans");
+  const sampleSection = sections.find((section) => section.id === "sample");
   const comparisonSection = sections.find((section) => section.id === "comparison");
   const table = comparisonSection?.table;
-  const otherSections = sections.filter((section) => !["plans", "comparison", "faq"].includes(section.id));
+  const otherSections = sections.filter((section) => !["plans", "comparison", "faq", "sample"].includes(section.id));
   const faq = content.faq ?? [];
   const ctas = content.ctas ?? [];
 
@@ -81,6 +84,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </div>
           ) : null}
         </section>
+
+        {sampleSection ? (
+          <section id="sample" className="abm-section abm-section-sample">
+            <h2>{sampleSection.title}</h2>
+            <p className="abm-lead">{inline(sampleSection.body)}</p>
+            <PricingSample strings={uiStringsFor(config.language ?? "en")} />
+          </section>
+        ) : null}
 
         {plansSection ? (
           <section id="plans" className="abm-plans">
@@ -107,7 +118,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </div>
 
               {/* Cloud subscription — contract figures, on sale when accounts arrive */}
-              <div className="abm-card abm-card-cloud">
+              <div className="abm-card abm-card-cloud" data-shipsite-paywall data-shipsite-moment="page" data-shipsite-offer={subId}>
                 <div className="abm-card-head">
                   <h3>Cloud plans</h3>
                   <span className="abm-soon">Coming soon</span>
@@ -144,7 +155,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               </div>
 
               {/* One-time packs */}
-              <div className="abm-card">
+              <div className="abm-card" data-shipsite-paywall data-shipsite-moment="page" data-shipsite-offer="pack-100">
                 <div className="abm-card-head">
                   <h3>One-time packs</h3>
                   <span className="abm-soon">Coming soon</span>
@@ -178,6 +189,18 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <p className="abm-card-note">
               Planning a book? See <a href="/audiobook-maker-pricing-how-much/">how much it costs to turn a book into an audiobook</a> — credits, minutes, and where the free lane already covers you.
             </p>
+          </section>
+        ) : null}
+
+        {faq.length > 0 ? (
+          <section id="faq" className="abm-section">
+            <h2>{sections.find((section) => section.id === "faq")?.title ?? "Billing questions"}</h2>
+            <Faq
+              items={faq.map((item) => ({
+                question: item.question,
+                answer: item.answer,
+              }))}
+            />
           </section>
         ) : null}
 
@@ -219,17 +242,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </Section>
         ))}
 
-        {faq.length > 0 ? (
-          <section id="faq" className="abm-section">
-            <h2>{sections.find((section) => section.id === "faq")?.title ?? "Billing questions"}</h2>
-            <Faq
-              items={faq.map((item) => ({
-                question: item.question,
-                answer: item.answer,
-              }))}
-            />
-          </section>
-        ) : null}
         <p className="ss-updated">
           Last updated{" "}
           <time dateTime={route.lastModified ?? "2026-12-30"}>

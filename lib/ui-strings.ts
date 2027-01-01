@@ -83,6 +83,14 @@ const primary = {
   errorRender: "Something went wrong while rendering. Your text and chapters are still here — press Build the audiobook again.",
   trySample: "Load the sample text",
   sampleCaption: "Sample render made by this tool — demo text written for this site (CC0).",
+  pricingSamplePlay: "Play a sample render",
+  pricingSampleAgain: "Play the sample again",
+  pricingSampleReady: "Sample ready — {duration}, rendered in your browser.",
+  pricingSampleError: "The sample could not render — the voice engine fetches the open model from the network. Check your connection and try again.",
+  pricingSampleNote: "Rendered on this page by the same engine the tool uses. The demo text is written for this site and released under CC0; the first play downloads the voice model (about 90 MB) and caches it.",
+  pricingSampleAria: "Sample render made by the tool",
+  feedbackAsk: "Did this run work for you?",
+  feedbackLink: "Send feedback",
 
   // paid lane
   cloudTeaser: "Want one chaptered M4B file, or a premium voice?",
