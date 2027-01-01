@@ -18,6 +18,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 import {
   BookParseError,
   chaptersFromText,
@@ -114,6 +115,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
   const stopRef = useRef(false);
   const ttsRef = useRef<TTS | null>(null);
   const parsedRef = useRef<Chapter[] | null>(null);
+  const reportedChaptersRef = useRef<number | null>(null);
   const urlsRef = useRef<string[]>([]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const previewRef = useRef<HTMLAudioElement | null>(null);
@@ -181,6 +183,8 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
     setPos(0);
     setDur(0);
     setPercent(0);
+    const parsed = file || text.trim();
+    track("render_started", { input: file ? "file" : "text", voice, speed, hasSource: Boolean(parsed) });
     setPhase("working");
     try {
       setStatusText(t.statusParsing);
@@ -188,6 +192,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
       parsedRef.current = chapters;
       setSpines(chapters.map((c) => ({ title: c.title, status: "queued" as const })));
       setStatusText(formatMessage(t.statusFound, { count: chapters.length }));
+      track("chapters_ready", { moment: "build", chapters: chapters.length });
       const tts = await ensureEngine();
 
       const results: ChapterResult[] = [];
@@ -249,6 +254,12 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
       const zu = URL.createObjectURL(blobOf(zip, "application/zip"));
       trackUrl(zu);
       setZipUrl(zu);
+      track("result_ready", {
+        seconds: Math.round(seconds),
+        bytes: full.size,
+        chapters: chapters.length,
+        stopped: outcome === "stopped",
+      });
       if (outcome === "stopped") {
         setStoppedEarly(true);
         setStatusText(t.statusStopped);
@@ -299,6 +310,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
       return;
     }
     if (previewUrl) {
+      track("voice_preview_played", { voice, reused: true });
       el.play();
       return;
     }
@@ -312,6 +324,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
       trackUrl(url);
       setPreviewUrl(url);
       el.src = url;
+      track("voice_preview_played", { voice });
       await el.play();
     } catch (e) {
       const err = errorFor(e);
@@ -349,6 +362,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
   }, [revokeAll]);
 
   const onTrySample = useCallback(() => {
+    track("tool_used", { input: "sample" });
     setText(SAMPLE_TEXT);
     setStatusText("");
     setErrorKey(null);
@@ -377,6 +391,16 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
         const chapters = chaptersFromText(text);
         parsedRef.current = chapters;
         setReadyInfo({ chapters: chapters.length, chars: text.trim().length });
+        // Funnel step: the automatic chapter split has produced a shelf. One
+        // event per distinct chapter count, not one per keystroke.
+        if (reportedChaptersRef.current !== chapters.length) {
+          reportedChaptersRef.current = chapters.length;
+          track("chapters_ready", {
+            moment: "auto",
+            chapters: chapters.length,
+            chars: text.trim().length,
+          });
+        }
         setSpines(chapters.map((c) => ({ title: c.title, status: "queued" as const })));
       } catch {
         setReadyInfo(null);
@@ -414,7 +438,10 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                   e.preventDefault();
                   e.currentTarget.dataset.over = "false";
                   const dropped = e.dataTransfer.files?.[0];
-                  if (dropped) setFile(dropped);
+                  if (dropped) {
+                    track("tool_used", { input: "file", bytes: dropped.size });
+                    setFile(dropped);
+                  }
                 }}
               >
                 {/* Ported from reference interaction #032 (Lucian, MIT):
@@ -431,6 +458,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                   onChange={(e) => {
                     const chosen = e.target.files?.[0];
                     if (chosen) {
+                      track("tool_used", { input: "file", bytes: chosen.size });
                       setFile(chosen);
                       setErrorKey(null);
                     }
@@ -469,6 +497,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                 data-tool-input="text"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
+                onPaste={() => track("tool_used", { input: "text" })}
                 placeholder={t.textPlaceholder}
                 spellCheck={false}
               />
