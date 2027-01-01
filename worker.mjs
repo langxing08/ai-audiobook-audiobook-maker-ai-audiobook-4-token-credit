@@ -427,6 +427,19 @@ async function handleApiRequest(request, env, ctx) {
     let propsJson = "{}";
     try { propsJson = JSON.stringify(props ?? {}).slice(0, 512); } catch { /* keep {} */ }
     try {
+      // visit_landed is deduplicated per visitor session: one count per
+      // session id per 30-minute idle window, so reloads and navigation
+      // between the tool and the pricing page do not inflate the arrivals.
+      // When no session id is sent (aggregate measurement mode) the client's
+      // sessionStorage dedupe has already kept one per session.
+      if (name === "visit_landed" && sid) {
+        const cutoff = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+        const seen = await env.DB
+          .prepare("SELECT id FROM shipsite_events WHERE name = 'visit_landed' AND sid = ? AND occurred_at > ? LIMIT 1")
+          .bind(sid, cutoff)
+          .first();
+        if (seen) return apiJson({ ok: true, deduped: true });
+      }
       await env.DB
         .prepare("INSERT INTO shipsite_events (id, name, path, sid, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
         .bind(crypto.randomUUID(), name, eventPath, sid, propsJson, new Date().toISOString())
@@ -434,6 +447,34 @@ async function handleApiRequest(request, env, ctx) {
       return apiJson({ ok: true });
     } catch (error) {
       console.warn("event-store-failed:", error?.message ?? error);
+      return apiJson({ error: "storage_unavailable" }, 500);
+    }
+  }
+
+  // GET /api/_site/stats — the funnel read-back. Aggregate counts per event
+  // name only: no session ids, no properties, no rows, nothing that names
+  // or identifies a visitor. This is how the owner reads the funnel
+  // (visit → used tool → got result → saw paywall → clicked buy →
+  // checkout created → paid → used after paying) off the stored events.
+  if (path === "/api/_site/stats" && method === "GET") {
+    if (!env.DB) return apiJson({ error: "storage_unavailable" }, 503);
+    try {
+      const allTime = await env.DB
+        .prepare("SELECT name, COUNT(*) AS count FROM shipsite_events GROUP BY name ORDER BY count DESC, name")
+        .all();
+      const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+      const last30 = await env.DB
+        .prepare("SELECT name, COUNT(*) AS count FROM shipsite_events WHERE occurred_at > ? GROUP BY name ORDER BY count DESC, name")
+        .bind(cutoff)
+        .all();
+      const counts = (rows) => Object.fromEntries((rows ?? []).map((row) => [row.name, row.count]));
+      return apiJson({
+        ok: true,
+        all_time: counts(allTime.results),
+        last_30_days: counts(last30.results),
+      });
+    } catch (error) {
+      console.warn("stats-read-failed:", error?.message ?? error);
       return apiJson({ error: "storage_unavailable" }, 500);
     }
   }
