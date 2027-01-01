@@ -85,7 +85,7 @@ function chapterFileName(title: string, index: number): string {
   return slug || `chapter-${index + 1}`;
 }
 
-export default function AudiobookTool({ strings: t, preset }: { strings: UiStrings; preset?: "epub" }) {
+export default function AudiobookTool({ strings: t, preset }: { strings: UiStrings; preset?: "epub" | "pdf" }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -454,7 +454,7 @@ export default function AudiobookTool({ strings: t, preset }: { strings: UiStrin
                   type="file"
                   className="ss-drop-input"
                   data-tool-input="source"
-                  accept={preset === "epub" ? ".epub,application/epub+zip" : ".epub,.pdf,.txt,.md,application/pdf,application/epub+zip,text/plain"}
+                  accept={preset === "epub" ? ".epub,application/epub+zip" : preset === "pdf" ? ".pdf,application/pdf" : ".epub,.pdf,.txt,.md,application/pdf,application/epub+zip,text/plain"}
                   onChange={(e) => {
                     const chosen = e.target.files?.[0];
                     if (chosen) {
@@ -471,7 +471,7 @@ export default function AudiobookTool({ strings: t, preset }: { strings: UiStrin
                   </svg>
                 </span>
                 <span className="ss-drop-label">{t.fileLabel}</span>
-                <span className="ss-drop-hint">{preset === "epub" ? "EPUB — up to about 20 MB" : t.fileFormats}</span>
+                <span className="ss-drop-hint">{preset === "epub" ? "EPUB — up to about 20 MB" : preset === "pdf" ? "PDF — up to about 20 MB" : t.fileFormats}</span>
                 <span className="ss-drop-cta">{t.chooseFile}</span>
               </label>
               <p className="abm-filechip" data-present={file ? "true" : "false"}>
