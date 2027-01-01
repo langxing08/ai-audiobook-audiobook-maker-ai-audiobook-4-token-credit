@@ -234,6 +234,18 @@
       "navLabel": "Make an audiobook",
       "lastModified": "2027-01-01",
       "canonical": "/how-to-make-an-audiobook/"
+    },
+    {
+      "path": "/epub-to-audiobook/",
+      "contentKey": "epub-to-audiobook",
+      "role": "tool_variant",
+      "title": "EPUB to Audiobook Converter – Free, No Sign-Up",
+      "description": "Convert an EPUB to an audiobook free in your browser. Chapters split from the book's own headings, a preview before the full render, then MP3 plus a chapter ZIP — no upload, no sign-up.",
+      "index": true,
+      "navLabel": "EPUB to audiobook",
+      "routeArchetype": "tool",
+      "lastModified": "2027-01-01",
+      "canonical": "/epub-to-audiobook/"
     }
   ],
   "nav": [
@@ -733,6 +745,10 @@
         {
           "label": "What an audiobook costs",
           "href": "/audiobook-maker-pricing-how-much/"
+        },
+        {
+          "label": "EPUB to audiobook",
+          "href": "/epub-to-audiobook/"
         },
         {
           "label": "Contact",
