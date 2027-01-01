@@ -246,6 +246,18 @@
       "routeArchetype": "tool",
       "lastModified": "2027-01-01",
       "canonical": "/epub-to-audiobook/"
+    },
+    {
+      "path": "/pdf-to-audiobook/",
+      "contentKey": "pdf-to-audiobook",
+      "role": "tool_variant",
+      "title": "PDF to Audiobook Converter – Free, No Sign-Up",
+      "description": "Convert a PDF to an audiobook free in your browser. Chapters split from the text, a preview before the full render, then MP3 plus a chapter ZIP — no upload, no sign-up.",
+      "index": true,
+      "navLabel": "PDF to audiobook",
+      "routeArchetype": "tool",
+      "lastModified": "2027-01-01",
+      "canonical": "/pdf-to-audiobook/"
     }
   ],
   "nav": [
@@ -749,6 +761,10 @@
         {
           "label": "EPUB to audiobook",
           "href": "/epub-to-audiobook/"
+        },
+        {
+          "label": "PDF to audiobook",
+          "href": "/pdf-to-audiobook/"
         },
         {
           "label": "Contact",
