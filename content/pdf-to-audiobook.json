@@ -1,0 +1,118 @@
+{
+  "title": "PDF to Audiobook Converter – Free, No Sign-Up",
+  "description": "Convert a PDF to an audiobook free in your browser. Chapters split from the text, a preview before the full render, then MP3 plus a chapter ZIP — no upload, no sign-up.",
+  "h1": "PDF to Audiobook Converter",
+  "heroText": "Drop in a PDF and this converter turns it into an audiobook on your device: the text is read in your browser, a short preview you listen to before committing to the full render, then the finished MP3 plus a chapter ZIP. Free, no sign-up, and the file never leaves your browser.",
+  "ctas": [
+    {
+      "label": "Convert a PDF now",
+      "href": "#tool",
+      "primary": true
+    },
+    {
+      "label": "Read the full audiobook guide",
+      "href": "/how-to-make-an-audiobook/"
+    },
+    {
+      "label": "See what paid plans add",
+      "href": "/audiobook-maker-pricing-how-much/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The converter",
+      "body": "Choose your PDF above, wait for the chapter shelf to fill, press the preview and listen to a short sample before building the whole book."
+    },
+    {
+      "id": "why-pdf",
+      "title": "Turning a PDF into an audiobook",
+      "body": "A PDF keeps the layout of the printed page, which is exactly why a pdf to audiobook conversion is worth a minute of preparation. Page headers, footnotes stuck to the bottom of pages, and text whose reading order wobbles are all things the converter may read aloud if they sit in the text layer.\n\nThe good news: the converter reads whatever text your PDF actually carries, and a PDF with clean page text converts well. Books exported from a word processor, manuscript PDFs and well-made scans with a proper text layer all narrate cleanly. The one case to watch is a scan with a damaged text layer — if a page narrates gibberish, paste that chapter in as plain text instead and it reads fine.\n\nIf your book is not a PDF, the same browser tool also accepts EPUB, TXT and pasted text from the [main tool page](/), and an EPUB usually needs the least cleaning of all."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the PDF-to-audiobook conversion works",
+      "body": "The conversion runs in four steps, and every one of them happens on your device.",
+      "items": [
+        {
+          "title": "1. Add the PDF",
+          "body": "Choose the file (up to 20 MB or 300,000 characters of text) or drag it onto the drop zone. The tool reads the PDF's text layer right in the browser — nothing is uploaded."
+        },
+        {
+          "title": "2. Chapters are detected",
+          "body": "The chapter shelf fills with one spine per chapter, its width the time that chapter takes to narrate. You see the structure before any audio is made."
+        },
+        {
+          "title": "3. Preview the voice",
+          "body": "Pick a voice and a speed, then render a short sample first. You listen to the preview and adjust before committing to the whole book."
+        },
+        {
+          "title": "4. Build and download",
+          "body": "The full render runs chapter by chapter in your browser (Kokoro, on your device) and finishes as one MP3 plus a ZIP with a separate file per chapter."
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "title": "How chapters are split",
+      "body": "The converter reads your PDF's text to find where each chapter starts — chapter headings like \"Chapter 4 — The Long Crossing\" become the boundaries. Every boundary it finds becomes a separate piece of audio, and players use those to let listeners skip ahead, resume where they left off, and see sensible titles in the playlist instead of one enormous unnamed file.\n\nA PDF without clear chapter headings still converts, but as one run-on block. The preparation advice from the [full guide](/how-to-make-an-audiobook/) applies here too: make sure each chapter starts with a clear heading in the source before converting, and split very long chapters at a natural scene break so they are easier to preview and re-render."
+    },
+    {
+      "id": "privacy",
+      "title": "Your book stays on your device",
+      "body": "The whole free conversion — reading the PDF, splitting the chapters, rendering the voice, packaging the MP3 and the ZIP — runs in your browser. The file never leaves your device, there is no account to create, and no server sees your manuscript.\n\nThis is the free lane the site runs on: zero cost, nothing uploaded. The paid lanes, which add premium cloud voices and M4B packaging, do send your input to a server — that is what the credits pay for, and they are not on sale yet."
+    },
+    {
+      "id": "limits",
+      "title": "What the free converter handles",
+      "body": "One pass takes a book up to 20 MB or 300,000 characters of text — roughly a 50,000-word manuscript, a comfortably full-length novel. A longer book still converts: split it into parts, render them one at a time, and keep the files in order.\n\nThe tool makes no promise about rendering speed, because the work happens on your device and a faster machine finishes sooner. Keep the page visible while it renders so the browser does not throttle the work."
+    },
+    {
+      "id": "formats",
+      "title": "MP3 and a chapter ZIP, free",
+      "body": "The free conversion finishes with two downloads: one MP3 with the whole book, and a ZIP holding a separate audio file per chapter. That covers any player — phone, car, dedicated audiobook app.\n\nThe paid lanes add premium cloud voices and a chaptered M4B packaged for players that read chapters natively. Those open when accounts arrive; nothing on this site is on sale yet, and the free converter above needs no account at all."
+    },
+    {
+      "id": "start",
+      "title": "Ready to convert your PDF?",
+      "body": "Scroll back up, drop in the file, and listen to a preview before you build. If you want the longer walk-through — preparing the manuscript, choosing a voice, checking the result — the full guide has it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the PDF to audiobook converter really free?",
+      "answer": "Yes. The whole book converts in your browser at no cost: reading the PDF, chapter splitting, voice rendering and the MP3 plus chapter ZIP download. There is no account and nothing to pay."
+    },
+    {
+      "question": "Do I need to sign up?",
+      "answer": "No. The free lane needs no sign-up and keeps your book on your device. The paid lanes will be tied to accounts when they arrive, and nothing is on sale yet."
+    },
+    {
+      "question": "How long can my PDF be?",
+      "answer": "One pass handles a book up to 20 MB or 300,000 characters — roughly a 50,000-word manuscript. A longer book still converts: split it into parts and render them one at a time, keeping the files in order."
+    },
+    {
+      "question": "Does my book get uploaded anywhere?",
+      "answer": "No. The free conversion runs entirely in your browser, so the PDF never leaves your device. Only the paid cloud lanes send input to a server, and those are not open yet."
+    },
+    {
+      "question": "What files do I get at the end?",
+      "answer": "One MP3 with the whole book, plus a ZIP with a separate audio file per chapter. The chaptered M4B packaging is part of the paid lanes, which are coming soon."
+    },
+    {
+      "question": "My PDF narrates gibberish — what happened?",
+      "answer": "The scan's text layer is probably damaged. The converter reads the text a PDF actually carries, and a bad scan carries garbled characters. Paste that chapter in as plain text from the [main tool page](/), or re-scan with text recognition, and it narrates cleanly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Audiobook Maker — PDF to Audiobook Converter",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }\}
