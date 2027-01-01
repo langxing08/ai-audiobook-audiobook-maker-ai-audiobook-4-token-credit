@@ -83,6 +83,7 @@
       {
         "@type": "SoftwareApplication",
         "name": "Audiobook Maker",
+        "dateModified": "2026-12-30",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Any modern web browser",
         "description": "A browser-based audiobook maker that turns EPUB, PDF or pasted text into a downloadable MP3 audiobook with chapter files, free and without sign-up.",

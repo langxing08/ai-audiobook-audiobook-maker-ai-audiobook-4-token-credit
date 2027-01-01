@@ -19,6 +19,11 @@
       "id": "consent",
       "title": "Consent and withdrawal",
       "body": "Because only essential cookies are set, there is no banner to click through. You can clear or block any cookie in your browser settings at any time; blocking them may stop sign-in and checkout from working. Questions go through the [contact form](/contact/), and the [privacy policy](/privacy/) covers the wider picture."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-affiliation",
+      "body": "Audiobook Maker is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by any audiobook platform, retailer or brand named anywhere on this site. This site's own [privacy policy](/privacy/) and [terms of use](/terms/) complete the picture."
     }
   ],
   "schema": {

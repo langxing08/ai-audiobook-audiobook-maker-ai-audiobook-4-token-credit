@@ -52,18 +52,30 @@ export function chaptersFromText(raw: string): Chapter[] {
 
   for (const para of paras) {
     const lines = para.split("\n").map((s) => s.trim()).filter(Boolean);
-    if (lines.length && isHeading(lines[0])) {
-      cur = { title: cleanTitle(lines[0]), paras: [] };
-      collected.push(cur);
-      const rest = lines.slice(1).join(" ").trim();
-      if (rest) cur.paras.push(rest);
-      continue;
+    // A heading can sit on its own line anywhere in a pasted paragraph (books
+    // pasted from PDFs rarely keep a blank line before "Chapter 2"), so scan
+    // every line, not just the first.
+    let buf: string[] = [];
+    const flush = () => {
+      const t = buf.join(" ").trim();
+      buf = [];
+      if (!t) return;
+      if (!cur) {
+        cur = { title: "", paras: [] };
+        collected.push(cur);
+      }
+      cur.paras.push(t);
+    };
+    for (const line of lines) {
+      if (isHeading(line)) {
+        flush();
+        cur = { title: cleanTitle(line), paras: [] };
+        collected.push(cur);
+        continue;
+      }
+      buf.push(line);
     }
-    if (!cur) {
-      cur = { title: "", paras: [] };
-      collected.push(cur);
-    }
-    cur.paras.push(lines.join(" "));
+    flush();
   }
 
   const out: Chapter[] = [];

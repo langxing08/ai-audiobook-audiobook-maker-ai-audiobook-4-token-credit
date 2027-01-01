@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { Section, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import LastUpdated, { schemaDate } from "./LastUpdated";
 import type { NativeRouteProps } from "./registry";
 
 type CloudPlan = {
@@ -230,6 +231,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             />
           </section>
         ) : null}
+        <LastUpdated content={content} />
       </main>
       <SiteFooter config={config} />
     </>

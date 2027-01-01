@@ -332,7 +332,7 @@
         },
         {
           "type": "hero",
-          "variant": "一行紧凑衬线标题，读作工具名 Audiobook Maker，居中，无眉题无徽章",
+          "variant": "compact serif title reading the tool name Audiobook Maker, centered, no kicker, no badge",
           "emphasis": "lead"
         },
         {

@@ -1,6 +1,6 @@
 {
   "title": "Audiobook Maker Pricing – Free Browser Plans & Cloud Credits",
-  "description": "Free whole-book conversion in your browser, or cloud credits for premium voices and chaptered M4B audiobooks. Monthly plans from $6, credit packs from $12.",
+  "description": "Free whole-book conversion in your browser, or cloud credits for premium voices and chaptered M4B audiobooks. Paid plans and credit packs are coming soon.",
   "h1": "Audiobook Maker pricing",
   "heroText": "The free tier already does the whole job in your browser. These plans buy cloud rendering instead, with room for longer books.",
   "ctas": [
@@ -110,6 +110,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Audiobook Maker pricing",
+    "dateModified": "2026-12-30",
     "publisher": {
       "@type": "Organization",
       "name": "Audiobook Maker"

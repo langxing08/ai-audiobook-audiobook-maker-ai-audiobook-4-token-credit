@@ -125,6 +125,48 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
   }, []);
   useEffect(() => () => revokeAll(), [revokeAll]);
 
+  // Drop a finished result when the input changes, so a download link or
+  // chapter list never belongs to text the visitor has already replaced.
+  const clearResultState = useCallback(() => {
+    if (phase === "working") return;
+    revokeAll();
+    parsedRef.current = null;
+    setSpines([]);
+    setSelected(0);
+    setFullUrl(null);
+    setZipUrl(null);
+    setPreviewUrl(null);
+    setPreviewPlaying(false);
+    setPlaying(false);
+    setPos(0);
+    setDur(0);
+    setFullSeconds(0);
+    setFullBytes(0);
+    setStoppedEarly(false);
+    setPercent(0);
+    setErrorKey(null);
+    setStatusText("");
+    setPhase("idle");
+  }, [phase, revokeAll]);
+
+  // First screen shows a real result: split the visible default sample into
+  // chapters on load, before the visitor touches anything.
+  const bootedRef = useRef(false);
+  useEffect(() => {
+    if (bootedRef.current) return;
+    bootedRef.current = true;
+    if (file || !text.trim()) return;
+    try {
+      const chapters = chaptersFromText(text);
+      parsedRef.current = chapters;
+      setSpines(chapters.map((c) => ({ title: c.title, status: "queued" as const })));
+      setStatusText(formatMessage(chapters.length === 1 ? t.statusFoundOne : t.statusFound, { count: chapters.length }));
+    } catch {
+      /* leave the empty state; a build will report the reason */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const countLabel = useCallback(
     (n: number) => (n === 1 ? t.oneChapter : formatMessage(t.chaptersCount, { count: n })),
     [t],
@@ -183,7 +225,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
       const chapters = file ? await parseBookFile(file) : chaptersFromText(text);
       parsedRef.current = chapters;
       setSpines(chapters.map((c) => ({ title: c.title, status: "queued" as const })));
-      setStatusText(formatMessage(t.statusFound, { count: chapters.length }));
+      setStatusText(formatMessage(chapters.length === 1 ? t.statusFoundOne : t.statusFound, { count: chapters.length }));
       const tts = await ensureEngine();
 
       const results: ChapterResult[] = [];
@@ -345,10 +387,18 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
   }, [revokeAll]);
 
   const onTrySample = useCallback(() => {
+    if (phase === "working") return;
+    clearResultState();
     setText(SAMPLE_TEXT);
-    setStatusText("");
-    setErrorKey(null);
-  }, []);
+    try {
+      const chapters = chaptersFromText(SAMPLE_TEXT);
+      parsedRef.current = chapters;
+      setSpines(chapters.map((c) => ({ title: c.title, status: "queued" as const })));
+      setStatusText(formatMessage(chapters.length === 1 ? t.statusFoundOne : t.statusFound, { count: chapters.length }));
+    } catch {
+      /* leave the empty state */
+    }
+  }, [phase, clearResultState, t]);
 
   const canBuild = Boolean(file || text.trim());
 
@@ -396,8 +446,8 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                   onChange={(e) => {
                     const chosen = e.target.files?.[0];
                     if (chosen) {
+                      clearResultState();
                       setFile(chosen);
-                      setErrorKey(null);
                     }
                   }}
                 />
@@ -416,7 +466,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                   <>
                     <span className="abm-filechip-name">{file.name}</span>
                     <span className="abm-filechip-size">{fmtBytes(file.size)}</span>
-                    <button type="button" className="abm-filechip-remove" onClick={() => { setFile(null); if (fileRef.current) fileRef.current.value = ""; }}>
+                    <button type="button" className="abm-filechip-remove" onClick={() => { clearResultState(); setFile(null); if (fileRef.current) fileRef.current.value = ""; }}>
                       {t.removeFile}
                     </button>
                   </>
@@ -433,7 +483,10 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
                 className="ss-field abm-paste"
                 data-tool-input="text"
                 value={text}
-                onChange={(e) => setText(e.target.value)}
+                onChange={(e) => {
+                  setText(e.target.value);
+                  clearResultState();
+                }}
                 placeholder={t.textPlaceholder}
                 spellCheck={false}
               />
@@ -650,7 +703,7 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
             {phase === "success" && (
               <p className="abm-note">{t.cloudTeaser} {t.cloudUnavailable}</p>
             )}
-            {(phase === "success" || phase === "result") && (
+            {(phase === "success" || phase === "result" || phase === "error") && (
               <p className="abm-resetrow">
                 <button type="button" className="ss-quietlink" onClick={onStartOver}>
                   {t.startOver}

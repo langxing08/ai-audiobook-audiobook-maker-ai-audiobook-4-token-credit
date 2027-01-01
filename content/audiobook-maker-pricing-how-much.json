@@ -2,7 +2,7 @@
   "title": "Audiobook Maker Pricing: How Much It Costs to Turn a Book Into an Audiobook",
   "description": "How much an AI audiobook maker costs: what the free tier includes, how credit packs and monthly plans are priced, and when upgrading to paid credits is worth it.",
   "h1": "Audiobook Maker Pricing: How Much It Costs to Turn a Book Into an Audiobook",
-  "heroText": "A straight answer in credits and dollars: what the free browser lane already covers, what credit packs and monthly plans cost when paid accounts open, and which model fits your book. One credit converts 10,000 characters — about ten minutes of finished audio.",
+  "heroText": "A straight answer in credits and dollars: what the free browser lane already covers, what credit packs and monthly plans cost when paid accounts open, and which model fits your book. Pack credits never expire; credits on a monthly plan reset each month.",
   "ctas": [
     { "label": "Make an audiobook free", "href": "/" },
     { "label": "Full plan details", "href": "/pricing/" }
@@ -26,7 +26,7 @@
           {
             "cells": [
               "Pay per book (credit packs)",
-              "Premium cloud voices and chaptered M4B files; 1 credit converts 10,000 characters, about 10 minutes of audio; pack credits never expire",
+              "Premium cloud voices and chaptered M4B files, with real chapter markers any player can jump between; you buy a pack once and it is yours to spend",
               "100 credits: $12 once. 300 credits: $30 once. Coming soon — not on sale yet."
             ]
           },
@@ -67,7 +67,7 @@
     },
     {
       "question": "What does one credit buy?",
-      "answer": "One credit converts 10,000 characters, about 10 minutes of finished audio. A 90,000-character novella is 9 credits, roughly 90 minutes of audio; a 300,000-character book is 30 credits, about 5 hours."
+      "answer": "A 90,000-character novella is 9 credits — roughly 90 minutes of finished audio; a 300,000-character book is 30 credits, about 5 hours. Type your book's length into the estimator above for an exact count."
     },
     {
       "question": "Do credits expire?",
@@ -75,7 +75,7 @@
     },
     {
       "question": "Is a monthly plan cheaper than paying per book?",
-      "answer": "It depends how often you narrate. One Pro month costs $6 and includes 150 credits — the same 150 credits bought as packs would cost $24. If you make more than a book or two a month, Pro pays for itself; for one short book a year, a single $12 pack is enough."
+      "answer": "It depends how often you narrate. One Pro month costs $6 and includes 150 credits — the same 150 credits bought as packs would cost $24. If you narrate often enough to use all 150 monthly credits, Pro pays for itself; for one short book a year, a single $12 pack is enough."
     },
     {
       "question": "When can I buy the paid plans?",

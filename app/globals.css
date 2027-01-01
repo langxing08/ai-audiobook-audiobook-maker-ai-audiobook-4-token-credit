@@ -203,7 +203,24 @@ a:hover { color: var(--accent); }
 .ss-field-control textarea { min-height: 11rem; resize: vertical; line-height: 1.55; }
 .ss-field-control input:hover,
 .ss-field-control select:hover,
-.ss-field-control textarea:hover { border-color: #6a5a42; }
+.ss-field-control textarea:hover { border-color: #a5906f; }
+
+/* Field edges must read at 3:1 against the page background (WCAG 1.4.11):
+   tool fields inherit a faint edge from the layout kit, so the site pins its
+   own stronger line (#8a7156 is 3.3:1 on the page background) on every text
+   entry and select. */
+.ss-tool :where(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"])) {
+  border-color: #8a7156;
+}
+.ss-tool :where(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]):hover) {
+  border-color: #a5906f;
+}
+
+/* Reading measure: keep body copy at a scannable width (about 45-90 chars).
+   The kit exempts hero and tool paragraphs from the prose measure; the hero
+   intro is body copy, so it keeps the shared cap too. */
+main :where(p) { max-width: 80ch; }
+.ss-hero .ss-hero-intro p { max-width: 80ch; }
 .ss-field-control select {
   appearance: none;
   padding-right: 40px;
@@ -799,6 +816,32 @@ a:hover { color: var(--accent); }
 .home-media img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
 .home-media figcaption { font-size: 0.875rem; color: var(--text-muted); margin-top: 8px; }
 .home-media a { color: var(--text-muted); }
+
+/* Freshness marker (strategy: show_last_updated): one visible "Last updated"
+   line whose <time dateTime> is the page's schema dateModified. */
+.abm-updated {
+  margin-top: var(--space-6, 2rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  max-width: 80ch;
+}
+.abm-updated time {
+  color: var(--text);
+}
+
+.home-flow-row { display: grid; gap: 8px; }
+.home-flow-node {
+  display: grid;
+  gap: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.home-flow-node strong { font-size: 0.95rem; }
+.home-flow-node span { font-size: 0.85rem; color: var(--text-muted); }
+.home-flow-arrow { color: var(--text-muted); text-align: center; font-size: 1.1rem; line-height: 1; }
 
 /* ---------- shared blocks ---------- */
 

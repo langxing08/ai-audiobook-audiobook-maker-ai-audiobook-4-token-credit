@@ -4,6 +4,7 @@
 import { HeroTool, Section, Closing, Faq, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import AudiobookTool from "./AudiobookTool";
+import LastUpdated, { schemaDate } from "./LastUpdated";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
@@ -12,14 +13,56 @@ import type { NativeRouteProps } from "./registry";
 // steps so the long read has something to land on.
 const spinesFigure = (
   <figure className="home-media">
-    <img
-      src="/images/chapter-spines.png"
-      alt="Illustration of a book parsed into chapters, drawn as book spines on a shelf — one spine per chapter, its width the time it takes to narrate"
-      width={1400}
-      height={760}
-      loading="lazy"
-    />
+    <picture>
+      <source
+        type="image/avif"
+        srcSet="/images/derived/chapter-spines.w480.avif 480w, /images/derived/chapter-spines.w960.avif 960w"
+        sizes="(min-width: 1024px) 480px, 92vw"
+      />
+      <source
+        type="image/webp"
+        srcSet="/images/derived/chapter-spines.w480.webp 480w, /images/derived/chapter-spines.w960.webp 960w"
+        sizes="(min-width: 1024px) 480px, 92vw"
+      />
+      <img
+        src="/images/chapter-spines.png"
+        alt="Illustration of a book parsed into chapters, drawn as book spines on a shelf — one spine per chapter, its width the time it takes to narrate"
+        width={1400}
+        height={760}
+        loading="eager"
+        fetchPriority="high"
+      />
+    </picture>
     <figcaption>An illustration of the tool's chapter list: one spine per chapter, its width the time it takes to narrate.</figcaption>
+  </figure>
+);
+
+// The pipeline figure: the tool's own end-to-end flow, drawn in code, landing
+// point for the long read that follows the "Preview the voice" step.
+const flowFigure = (
+  <figure className="home-media home-flow">
+    <div className="home-flow-row" aria-hidden="true">
+      <span className="home-flow-node">
+        <strong>Your manuscript</strong>
+        <span>EPUB, PDF, or pasted text</span>
+      </span>
+      <span className="home-flow-arrow">↓</span>
+      <span className="home-flow-node">
+        <strong>Chapter split</strong>
+        <span>checked before any audio is made</span>
+      </span>
+      <span className="home-flow-arrow">↓</span>
+      <span className="home-flow-node">
+        <strong>Voice preview</strong>
+        <span>a sample in the voice you picked</span>
+      </span>
+      <span className="home-flow-arrow">↓</span>
+      <span className="home-flow-node">
+        <strong>Finished audio</strong>
+        <span>MP3 for the whole book, ZIP per chapter</span>
+      </span>
+    </div>
+    <figcaption>The whole pipeline runs in your browser — the book never leaves your device.</figcaption>
   </figure>
 );
 
@@ -82,7 +125,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             }
             if (section.id === "faq") {
               return (
-                <Section key={section.id} id={section.id} title={section.title}>
+                <Section key={section.id} id={section.id} title={section.title} aside={flowFigure}>
                   <Faq
                     items={faq.map((item) => ({
                       question: item.question,
@@ -98,6 +141,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </Section>
             );
           })}
+          <LastUpdated content={content} />
       </main>
       <SiteFooter config={config} />
     </>
