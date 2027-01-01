@@ -230,6 +230,17 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             />
           </section>
         ) : null}
+        <p className="ss-updated">
+          Last updated{" "}
+          <time dateTime={route.lastModified ?? "2026-12-30"}>
+            {new Date(`${route.lastModified ?? "2026-12-30"}T00:00:00Z`).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

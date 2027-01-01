@@ -12,14 +12,60 @@ import type { NativeRouteProps } from "./registry";
 // steps so the long read has something to land on.
 const spinesFigure = (
   <figure className="home-media">
-    <img
-      src="/images/chapter-spines.png"
-      alt="Illustration of a book parsed into chapters, drawn as book spines on a shelf — one spine per chapter, its width the time it takes to narrate"
-      width={1400}
-      height={760}
-      loading="lazy"
-    />
+    {/* Derived AVIF/WebP copies (public/images/derived, generated from the
+        PNG) serve the picture at the size the aside shows; the PNG stays the
+        fallback. Eager + high priority: it is the landing element beside the
+        page's steps. */}
+    <picture>
+      <source
+        type="image/avif"
+        srcSet="/images/derived/chapter-spines.w480.avif 480w, /images/derived/chapter-spines.w960.avif 960w"
+        sizes="(min-width: 800px) 340px, 92vw"
+      />
+      <source
+        type="image/webp"
+        srcSet="/images/derived/chapter-spines.w480.webp 480w, /images/derived/chapter-spines.w960.webp 960w"
+        sizes="(min-width: 800px) 340px, 92vw"
+      />
+      <img
+        src="/images/chapter-spines.png"
+        alt="Illustration of a book parsed into chapters, drawn as book spines on a shelf — one spine per chapter, its width the time it takes to narrate"
+        width={1400}
+        height={760}
+        loading="eager"
+        fetchPriority="high"
+      />
+    </picture>
     <figcaption>An illustration of the tool's chapter list: one spine per chapter, its width the time it takes to narrate.</figcaption>
+  </figure>
+);
+
+// The pipeline as one code-drawn figure: a landing element for the long read
+// after the "Preview the voice" step, drawn in the site's palette.
+const pipelineFigure = (
+  <figure className="home-flow" aria-label="How a book becomes an audiobook here">
+    <div className="home-flow-row">
+      <span className="home-flow-step">
+        <strong>Your book</strong>
+        <small>EPUB, PDF or pasted text</small>
+      </span>
+      <span className="home-flow-arrow" aria-hidden="true">→</span>
+      <span className="home-flow-step">
+        <strong>Chapters parsed</strong>
+        <small>on your device, nothing uploaded</small>
+      </span>
+      <span className="home-flow-arrow" aria-hidden="true">→</span>
+      <span className="home-flow-step">
+        <strong>Voice rendered</strong>
+        <small>Kokoro, in your browser</small>
+      </span>
+      <span className="home-flow-arrow" aria-hidden="true">→</span>
+      <span className="home-flow-step">
+        <strong>Audio out</strong>
+        <small>full MP3 plus a chapter ZIP</small>
+      </span>
+    </div>
+    <figcaption>The whole pipeline in one line: no account, no upload, no cloud call on the free path.</figcaption>
   </figure>
 );
 
@@ -55,6 +101,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       </li>
                     ))}
                   </ol>
+                  {pipelineFigure}
                 </Section>
               );
             }
@@ -98,6 +145,17 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               </Section>
             );
           })}
+        <p className="ss-updated">
+          Last updated{" "}
+          <time dateTime={route.lastModified ?? "2026-12-30"}>
+            {new Date(`${route.lastModified ?? "2026-12-30"}T00:00:00Z`).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              timeZone: "UTC",
+            })}
+          </time>
+        </p>
       </main>
       <SiteFooter config={config} />
     </>

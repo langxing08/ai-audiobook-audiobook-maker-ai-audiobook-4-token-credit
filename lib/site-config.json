@@ -332,23 +332,23 @@
         },
         {
           "type": "hero",
-          "variant": "一行紧凑衬线标题，读作工具名 Audiobook Maker，居中，无眉题无徽章",
+          "variant": "One compact serif headline reading the tool name Audiobook Maker, centered, no eyebrow line, no badge",
           "emphasis": "lead"
         },
         {
           "type": "tool",
-          "variant": "一张全宽工作卡：左侧拖放区与粘贴框同框，Build chapters 主按钮与输入同体；分出的章节画成书脊条，试听播放器",
+          "variant": "One full-width working card: drop zone and paste box side by side in the same card, the Build chapters primary button attached to the input; parsed chapters drawn as book-spine bars with an inline preview player",
           "source": "tool",
           "capability": "audiobook-maker"
         },
         {
           "type": "prose",
-          "variant": "工具正下方的短答段，阅读栏宽度",
+          "variant": "Short answer paragraph directly below the tool, at reading-measure width",
           "source": "tool"
         },
         {
           "type": "steps",
-          "variant": "四步平实编号，文字尺寸，书脊图形随步骤点亮",
+          "variant": "Four plainly numbered steps at text scale, the book-spine figure lighting up with each step",
           "source": "how-it-works"
         },
         {
@@ -360,7 +360,7 @@
               "children": [
                 {
                   "type": "actions",
-                  "variant": "收尾一栏一个动作，用工具自己的动词 Build your audiobook，锚回 #tool",
+                  "variant": "One closing action per column, using the tool's own verb Build your audiobook, anchored to #tool",
                   "source": "start"
                 }
               ]
@@ -371,7 +371,7 @@
               "children": [
                 {
                   "type": "media",
-                  "variant": "栏宽实拍插图：深夜写作者戴耳机听书稿，暖光照片压在深可可底上，署名小字",
+                  "variant": "Column-width photograph: a late-night writer listening to a manuscript with headphones, warm lamplight over the deep cocoa ground, small credit caption",
                   "source": "start"
                 }
               ]
@@ -380,7 +380,7 @@
         },
         {
           "type": "faq",
-          "variant": "单列问题点开显答案",
+          "variant": "Single-column questions that open to show answers",
           "source": "faq"
         },
         {
@@ -399,7 +399,7 @@
           },
           {
             "type": "hero",
-            "variant": "一行紧凑标题读作页名 Pricing，配一条月付/年付切换线，无眉题",
+            "variant": "One compact headline reading the page name Pricing, with a monthly/yearly toggle line, no eyebrow",
             "emphasis": "lead"
           },
           {
@@ -411,7 +411,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "Free 列：安静描边卡，$0，列出浏览器车道给什么，描边注册按钮",
+                    "variant": "Free column: a quiet outlined card, $0, listing what the browser lane gives, outlined button",
                     "source": "plans"
                   }
                 ]
@@ -420,12 +420,12 @@
           },
           {
             "type": "table",
-            "variant": "分组行的对比表，推荐列着色，手机转带标签的行卡",
+            "variant": "Comparison table with grouped rows, recommended column tinted, labeled row cards on mobile",
             "source": "comparison"
           },
           {
             "type": "faq",
-            "variant": "单列问题点开显答案：订阅分钟每月重置、包分钟永不过期、取消保留到期末",
+            "variant": "Single-column questions that open to show answers: subscription minutes reset monthly, pack minutes never expire, cancelling keeps access to term end",
             "source": "faq"
           },
           {
@@ -443,12 +443,12 @@
           },
           {
             "type": "hero",
-            "variant": "一行紧凑标题读作页名 Contact Audiobook Maker",
+            "variant": "One compact headline reading the page name Contact Audiobook Maker",
             "emphasis": "lead"
           },
           {
             "type": "prose",
-            "variant": "安静的阅读栏：哪些忙帮不上",
+            "variant": "A quiet reading column: which jobs we cannot help with",
             "source": "what-we-cannot-help-with"
           },
           {
@@ -748,6 +748,7 @@
     }
   ],
   "footerNote": "Audiobook Maker is an independent site run by its owner. The free lane runs in your browser and never uploads your manuscript; cloud minutes send your input to our server. Conversions are provided as a tool, not as narration or publishing advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -756,7 +757,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-F7RLELCD6J"
   },

@@ -183,8 +183,7 @@ export default function AudiobookMakerPricingPage({ route, content, config }: Na
                 <p className="abm-cost-note">Type a length above to see the estimate.</p>
               )}
               <p className="abm-cost-note">
-                Arithmetic only: 1 credit = 10,000 characters ≈ 10 minutes of finished audio; packs are $12 per
-                100 credits and $30 per 300. Nothing is on sale yet — the tool is free today.
+                Packs are $12 per 100 credits and $30 per 300. Nothing is on sale yet — the tool is free today.
               </p>
             </div>
           </section>

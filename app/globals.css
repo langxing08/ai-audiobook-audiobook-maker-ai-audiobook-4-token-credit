@@ -179,6 +179,22 @@ a:hover { color: var(--accent); }
 .ss-secondary:disabled { opacity: 0.45; cursor: not-allowed; text-decoration-color: var(--line); }
 .ss-secondary[aria-disabled="true"]:hover { color: var(--text); }
 
+/* Tool fields: the border is the control's edge, so it must clear 3:1
+   against the page background (WCAG 1.4.11). --line alone is too quiet. */
+textarea.ss-field,
+select.ss-select {
+  background: var(--surface);
+  border: 1px solid #9a825e;
+  border-radius: var(--radius-control);
+  color: var(--text);
+  padding: 10px 12px;
+}
+textarea.ss-field:focus-visible,
+select.ss-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
 .ss-hint { color: var(--text-muted); font-size: 0.9375rem; }
 
 /* fields */
@@ -789,6 +805,47 @@ a:hover { color: var(--accent); }
 .home-steps li > p { margin: 0; }
 .home-steps li > p + p { margin-top: 4px; }
 .home-step-head { font-weight: 700; }
+
+/* The steps as a scannable two-column grid on desktop instead of a stack of
+   four long items (a wall of text reads as one block). */
+@media (min-width: 900px) {
+  .home-steps { grid-template-columns: 1fr 1fr; gap: 24px 44px; max-width: none; }
+}
+
+/* Landing element for the long read after "Preview the voice": the whole
+   pipeline as one code-drawn figure in the site's palette. */
+.home-flow {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  background: var(--surface);
+}
+.home-flow-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
+.home-flow-step {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: var(--bg);
+}
+.home-flow-step strong { font-size: 0.95rem; }
+.home-flow-step small { color: var(--text-muted); font-size: 0.8rem; }
+.home-flow-arrow { align-self: center; color: var(--accent); font-size: 1.25rem; }
+.home-flow figcaption { margin-top: 12px; font-size: 0.85rem; color: var(--text-muted); }
+
+/* Reading measure: cap body paragraphs at 80 characters a line so the eye
+   keeps the next line's start (hero intro and section bodies alike). */
+:where(p.ss-hero-intro, .ss-body p) { max-width: 80ch; }
+
+/* Freshness marker (strategy: show_last_updated) */
+.ss-updated { margin-top: 40px; font-size: 0.875rem; color: var(--text-muted); }
+
+/* The tool's on-load first-result summary */
+.abm-ready { color: var(--text-muted); }
 .home-row {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

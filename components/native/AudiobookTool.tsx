@@ -106,6 +106,10 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [dur, setDur] = useState(0);
+  // First result from the visible defaults: the sample text preloaded in the
+  // paste box is parsed on load, so the shelf and a summary are on screen
+  // before any press. Re-parses (debounced) while the visitor edits, in idle.
+  const [readyInfo, setReadyInfo] = useState<{ chapters: number; chars: number } | null>(null);
 
   const stopRef = useRef(false);
   const ttsRef = useRef<TTS | null>(null);
@@ -350,6 +354,37 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
     setErrorKey(null);
   }, []);
 
+  // Compute the first result from the visible defaults on load (item j):
+  // chapters detected, character count and the shelf of spines, before any
+  // press. Gated to idle so a run's real results are never replaced.
+  useEffect(() => {
+    if (phase !== "idle") return;
+    const timer = window.setTimeout(() => {
+      if (file) {
+        // A file takes over the input; the pasted text's shelf would mislead.
+        setReadyInfo(null);
+        setSpines((prev) => (prev.length ? [] : prev));
+        parsedRef.current = null;
+        return;
+      }
+      if (!text.trim()) {
+        setReadyInfo(null);
+        setSpines((prev) => (prev.length ? [] : prev));
+        parsedRef.current = null;
+        return;
+      }
+      try {
+        const chapters = chaptersFromText(text);
+        parsedRef.current = chapters;
+        setReadyInfo({ chapters: chapters.length, chars: text.trim().length });
+        setSpines(chapters.map((c) => ({ title: c.title, status: "queued" as const })));
+      } catch {
+        setReadyInfo(null);
+      }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [text, file, phase]);
+
   const canBuild = Boolean(file || text.trim());
 
   return (
@@ -529,6 +564,12 @@ export default function AudiobookTool({ strings: t }: { strings: UiStrings }) {
           </div>
 
           <div className="abm-output" data-tool-output>
+            {readyInfo && phase === "idle" && (
+              <p className="abm-summary abm-ready">
+                {countLabel(readyInfo.chapters)} detected in your text ·{" "}
+                {readyInfo.chars.toLocaleString("en-US")} characters — press “{t.build}” to render the audio.
+              </p>
+            )}
             {spines.length > 0 ? (
               <>
                 <p className="abm-summary">
