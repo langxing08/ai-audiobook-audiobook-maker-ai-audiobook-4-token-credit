@@ -4,6 +4,7 @@
 import { HeroTool, Section, Closing, Faq, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import AudiobookTool from "./AudiobookTool";
+import FunnelSteps from "@/components/site/FunnelSteps";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 
@@ -82,6 +83,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
+      <FunnelSteps surface="tool" />
       <main id="main">
         <HeroTool id="tool" title={content.h1} intro={intro}>
           <AudiobookTool strings={t} />

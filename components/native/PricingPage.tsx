@@ -6,6 +6,8 @@
 import { useState } from "react";
 import { Section, Faq, inline } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { track } from "@/lib/shipsite-events";
+import FunnelSteps from "@/components/site/FunnelSteps";
 import PricingSample from "./PricingSample";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
@@ -71,6 +73,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
+      <FunnelSteps surface="pricing" />
       <main id="main">
         <section className="abm-pricing-hero">
           <h1>{content.h1}</h1>
@@ -131,7 +134,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         name="abm-sub-tier"
                         value={tier.id}
                         checked={tier.id === subId}
-                        onChange={() => setSubId(tier.id)}
+                        onChange={() => {
+                          setSubId(tier.id);
+                          track("buy_clicked", { where: "pricing", offer_id: tier.id });
+                        }}
                       />
                       <span className="abm-row-name">
                         {tier.label}
@@ -168,7 +174,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         name="abm-pack-tier"
                         value={tier.id}
                         checked={tier.id === packId}
-                        onChange={() => setPackId(tier.id)}
+                        onChange={() => {
+                          setPackId(tier.id);
+                          track("buy_clicked", { where: "pricing", offer_id: tier.id });
+                        }}
                       />
                       <span className="abm-row-name">{tier.label}</span>
                       <span className="abm-row-price">{tier.price}</span>

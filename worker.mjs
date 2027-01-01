@@ -276,12 +276,60 @@ async function readSession(request, env) {
   if (!match || !env.DB) return null;
   try {
     const now = new Date().toISOString();
-    return (await env.DB
+    const row = await env.DB
       .prepare("SELECT user_id, expires_at FROM sessions WHERE token = ? AND expires_at > ?")
       .bind(match[1], now)
-      .first()) ?? null;
-  } catch {
+      .first();
+    if (!row) console.warn("session-lookup-miss:", match[1].slice(0, 6), env.DB !== undefined);
+    return row ?? null;
+  } catch (error) {
+    console.warn("session-lookup-failed:", error?.message ?? error);
     return null;
+  }
+}
+
+// A verified payment webhook event becomes a funnel event in the same D1
+// store the client's /api/_site/events uses, so the growth funnel (visit →
+// tool → pay → used after paying) is measured end to end once payments go
+// live. checkout_created and paid carry the provider order id (in sid, which
+// also deduplicates webhook retries by provider order and kind) and the
+// amount when present. Refunds and unrelated notifications stay unrecorded,
+// and nothing here grants entitlements — sales are closed at launch.
+async function recordPaymentEvent(env, payload) {
+  if (!env.DB) return;
+  let event;
+  try { event = JSON.parse(payload); } catch { return; }
+  const type = typeof event?.type === "string" ? event.type : "";
+  const object = event?.data?.object && typeof event.data.object === "object" && !Array.isArray(event.data.object)
+    ? event.data.object
+    : {};
+  const kind = /(?:^|\.)checkout\.session\.created$/.test(type) || type === "checkout_created"
+    ? "checkout_created"
+    : /(?:checkout\.session\.completed|payment_intent\.succeeded|invoice\.paid|payment_succeeded)$/.test(type)
+      ? "paid"
+      : null;
+  if (!kind) return;
+  const orderId = typeof object.id === "string" && object.id
+    ? object.id.slice(0, 64)
+    : typeof event?.id === "string" ? event.id.slice(0, 64) : "";
+  if (!orderId) return;
+  const props = { order_id: orderId, provider_event: type };
+  const amountCents = Number(object.amount_total ?? object.amount);
+  if (Number.isFinite(amountCents) && amountCents > 0) props.amount_usd = Math.round(amountCents) / 100;
+  let propsJson = "{}";
+  try { propsJson = JSON.stringify(props).slice(0, 512); } catch { /* keep {} */ }
+  try {
+    const seen = await env.DB
+      .prepare("SELECT id FROM shipsite_events WHERE name = ? AND sid = ? LIMIT 1")
+      .bind(kind, orderId)
+      .first();
+    if (seen) return;
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, sid, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), kind, "/api/pay/webhook", orderId, propsJson, new Date().toISOString())
+      .run();
+  } catch (error) {
+    console.warn("payment-event-store-failed:", error?.message ?? error);
   }
 }
 
@@ -301,6 +349,31 @@ async function handleApiRequest(request, env, ctx) {
     if (method !== "GET" && method !== "POST") return apiJson({ error: "bad_request" }, 405);
     const session = await readSession(request, env);
     if (!session) return apiJson({ error: "auth_required" }, 401);
+    // used_after_paying: a signed-in visitor with a recorded paid event hits a
+    // render again. Measured once per paid session; it never gates the answer.
+    if (env.DB && path === "/api/render") {
+      const sid = String(session.user_id ?? "").slice(0, 64);
+      try {
+        const paidRow = await env.DB
+          .prepare("SELECT id FROM shipsite_events WHERE name = 'paid' AND sid = ? LIMIT 1")
+          .bind(sid)
+          .first();
+        if (paidRow) {
+          const usedRow = await env.DB
+            .prepare("SELECT id FROM shipsite_events WHERE name = 'used_after_paying' AND sid = ? LIMIT 1")
+            .bind(sid)
+            .first();
+          if (!usedRow) {
+            await env.DB
+              .prepare("INSERT INTO shipsite_events (id, name, path, sid, props, occurred_at) VALUES (?, ?, ?, ?, ?, ?)")
+              .bind(crypto.randomUUID(), "used_after_paying", "/api/render", sid, "{}", new Date().toISOString())
+              .run();
+          }
+        }
+      } catch (error) {
+        console.warn("used-after-paying-failed:", error?.message ?? error);
+      }
+    }
     return apiJson({ error: "tts_cloud_not_connected" }, 503);
   }
 
@@ -386,7 +459,10 @@ async function handleApiRequest(request, env, ctx) {
       const a = Buffer.from(digest);
       const b = Buffer.from(given);
       if (a.length !== b.length || !timingSafeEqual(a, b)) return apiJson({ error: "invalid_signature" }, 400);
-      // A validly signed event is acknowledged; no purchasable state exists yet.
+      // A validly signed event is acknowledged; checkout_created and paid
+      // land in the funnel store (deduplicated by provider order), nothing
+      // grants entitlements — sales are closed at launch.
+      await recordPaymentEvent(env, payload);
       return apiJson({ received: true });
     } catch {
       return apiJson({ error: "invalid_signature" }, 400);
