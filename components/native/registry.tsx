@@ -13,6 +13,7 @@ import HowToMakeAnAudiobookPage from "./HowToMakeAnAudiobookPage";
 import EpubToAudiobookPage from "./EpubToAudiobookPage";
 import PdfToAudiobookPage from "./PdfToAudiobookPage";
 import M4bAudiobookPage from "./M4bAudiobookPage";
+import TextToAudiobookPage from "./TextToAudiobookPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
@@ -37,6 +38,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/epub-to-audiobook/": EpubToAudiobookPage,
   "/pdf-to-audiobook/": PdfToAudiobookPage,
   "/m4b-audiobook/": M4bAudiobookPage,
+  "/text-to-audiobook/": TextToAudiobookPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
