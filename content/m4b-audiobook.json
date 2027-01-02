@@ -1,0 +1,97 @@
+{
+  "title": "M4B Audiobook: What It Is and How to Make One Free",
+  "description": "What an M4B audiobook file is, how it differs from MP3 (chapters, bookmarks, cover art), when to choose it, and how to build a chaptered audiobook free in your browser — no sign-up.",
+  "h1": "M4B Audiobook: What It Is and How to Make One",
+  "heroText": "An M4B audiobook is a whole book packaged as one audio file the way audiobook players expect it: the narration, the chapter markers, the cover art and the resume-where-you-left-off position, all carried inside the file. This guide explains what M4B actually is, how it differs from MP3, when the format is worth choosing, and how to make a chaptered audiobook free in your browser with the Audiobook Maker — upload an EPUB, PDF or pasted text, check the chapters, pick a voice, build and download. No sign-up, and your book never leaves your device.",
+  "ctas": [
+    {
+      "label": "Open the audiobook maker",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the full audiobook guide",
+      "href": "/how-to-make-an-audiobook/"
+    },
+    {
+      "label": "See what M4B packaging costs",
+      "href": "/audiobook-maker-pricing-how-much/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-m4b",
+      "title": "What the M4B format is",
+      "body": "M4B is an audiobook-specific audio format: an MPEG-4 container (the .m4b extension) that usually holds AAC audio, designed for long spoken-word recordings rather than songs. It is the audiobook sibling of the M4A music file — same family, different job. What makes it more than a renamed audio file is the metadata it carries.\n\nThree things travel inside an M4B file that a plain audio file does not have. First, chapter markers: the file knows where each chapter starts, so a player shows \"Chapter 4 — The Long Crossing\" in its list instead of one enormous unnamed track, and a listener can skip straight to any chapter. Second, a remembered playback position: audiobook players use the format's bookmarking to resume exactly where the listener stopped, days later if need be. Third, cover art: the book's cover is embedded in the file itself, so it looks right in any library view.\n\nThat packaging is why audiobook storefronts, library lending services and dedicated audiobook apps so often expect M4B specifically. It is not a better codec in any dramatic sense — it is a better container for the shape a book has."
+    },
+    {
+      "id": "m4b-vs-mp3",
+      "title": "M4B vs MP3",
+      "body": "MP3 plays everywhere: every phone, every car, every twenty-year-old MP3 player. That universal compatibility is its strength, and for audiobooks it is usually delivered as one MP3 per chapter — a folder of files, or a ZIP, played in order.\n\nM4B trades a little of that reach for structure. One M4B file carries the whole book, and the chapter list, the resume position and the cover art live inside the file rather than in the file names. A listener's app understands the book as a book. With chaptered MP3s, the order depends on the files sorting correctly and the player offering a playlist; with M4B, the structure is the file's own.\n\nIn practice the choice is about the destination. If the audio is for your own listening, a chaptered MP3 set covers every device you own and never surprises you. If the audio is headed somewhere that expects an audiobook — a storefront, a library platform, an app that builds chapter menus from the file's markers — that is the M4B job. Sound quality between a well-encoded MP3 and a well-encoded M4B is not a reason to choose either; at spoken-word bitrates both are transparent."
+    },
+    {
+      "id": "when-m4b",
+      "title": "When to choose M4B",
+      "body": "Choose M4B when the finished audiobook needs to behave like a published book. Three situations come up most:\n\n- **Publishing or distributing.** Many audiobook storefronts and distribution platforms expect a single file with embedded chapters rather than a folder of MP3s. Check a platform's submission specs before you commit — if it names M4B, that decides the format.\n- **Long books listened across many sessions.** A novel that takes nine hours is resumed dozens of times. A format that remembers the position inside the file makes that seamless; a folder of chapter files makes the player approximate it.\n- **A library that should look like a library.** Embedded cover art and real chapter titles mean the book shows up in the listener's app with its cover and a browsable chapter menu, not as \"track 01\" through \"track 31\".\n\nStay with chaptered MP3 when maximum compatibility matters more than packaging: shared informally with readers, played in unfamiliar players, or archived where you want files that open anywhere for the next decade."
+    },
+    {
+      "id": "make-the-audio",
+      "title": "How to make a chaptered audiobook on this site",
+      "body": "The [audiobook maker](/) on this site turns your manuscript into chaptered audio free, in your browser, with no sign-up. The whole flow is four steps, and your book never leaves your device.",
+      "items": [
+        {
+          "title": "1. Add your book",
+          "body": "Upload an EPUB, PDF or TXT file, or paste your text straight into the box. One pass handles a book up to 20 MB or 300,000 characters — roughly a 50,000-word manuscript. Parsing happens in the browser; nothing is uploaded."
+        },
+        {
+          "title": "2. Check the chapters",
+          "body": "The tool splits the book into chapters automatically from its headings. You see the structure before any audio is made — one entry per chapter. If chapters come out merged or wrongly split, give every chapter a clean heading like \"Chapter 4 — The Long Crossing\" and re-add the file; the preparation step in the [full guide](/how-to-make-an-audiobook/) covers this in detail."
+        },
+        {
+          "title": "3. Preview and pick a voice",
+          "body": "Choose one of the built-in voices and listen to a preview rendered from a paragraph of your own text before committing to the full render. Switching voices costs nothing, so audition two or three."
+        },
+        {
+          "title": "4. Build and download",
+          "body": "Build the full audiobook on your device and download it: one MP3 with the whole book, plus a ZIP with a separate audio file per chapter. That chapter-per-file ZIP is what most players use to keep the chapter list — drop it on your phone and it plays as a book."
+        }
+      ]
+    },
+    {
+      "id": "getting-m4b",
+      "title": "Getting one chaptered M4B file",
+      "body": "The free browser lane finishes as the MP3 plus the chapter ZIP described above — that conversion runs entirely on your device at no cost. If your destination needs the single-file packaging instead — one .m4b with the chapter markers and cover inside — the paid cloud plans produce exactly that: the same book, rendered on the server and packaged as a chaptered M4B. The [pricing page](/audiobook-maker-pricing-how-much/) shows what each plan adds, including M4B packaging, and what credits cost, so you can decide which lane fits before you render anything.\n\nWhichever lane you pick, the preparation is identical: a clean manuscript with clear chapter headings. That is what makes the chapter structure — the whole reason M4B exists — come out right."
+    },
+    {
+      "id": "start",
+      "title": "Make your audiobook now",
+      "body": "Open the [audiobook maker](/), add your book, check the chapter shelf, and listen to a preview before you build. The free conversion starts in your browser in under a minute — and if you want the longer walk-through of preparing the manuscript and checking the result, the [full guide](/how-to-make-an-audiobook/) has it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an M4B audiobook file?",
+      "answer": "An M4B is an MPEG-4 audio container built for audiobooks: one file holding the whole book's narration together with chapter markers, a remembered playback position and embedded cover art. It is the audiobook counterpart of the M4A music file, and it is the packaging most audiobook apps and storefronts understand natively."
+    },
+    {
+      "question": "Is M4B better than MP3 for audiobooks?",
+      "answer": "For structure, yes; for compatibility, no. M4B keeps chapters, bookmarks and the cover inside one file, which dedicated audiobook players use to build chapter menus and resume positions. MP3 opens on every device ever made but carries none of that structure — chaptered MP3s rely on file order and the player's playlist. Choose M4B for publishing and long listening sessions; choose MP3 for universal playback."
+    },
+    {
+      "question": "Can I make an M4B audiobook free?",
+      "answer": "The free browser tool produces the chaptered structure at no cost: one MP3 plus a ZIP with a separate audio file per chapter, built entirely on your device with no sign-up. The single-file chaptered M4B packaging is produced by the paid cloud plans, where rendering happens on the server — the pricing page lists which plans include it."
+    },
+    {
+      "question": "Do players support M4B?",
+      "answer": "Dedicated audiobook apps and most modern phone players read M4B chapters and cover art natively. Generic music apps and older devices may not. That is why the free tool's MP3-plus-chapter-ZIP output is useful as a companion: it plays anywhere, while the M4B serves the players that understand the format."
+    },
+    {
+      "question": "Does my book get uploaded anywhere?",
+      "answer": "Not on the free lane. Parsing, chapter splitting, voice rendering and the downloads all happen in your browser, so the manuscript never leaves your device. Only the paid cloud plans send your input to a server, which is what makes their faster rendering and M4B packaging possible."
+    },
+    {
+      "question": "How long a book can the free tool handle?",
+      "answer": "One pass takes a book up to 20 MB or 300,000 characters of text — roughly a 50,000-word manuscript. A longer book still converts: split it into parts, render them one at a time, and keep the files in order."
+    }
+  ]
+}
