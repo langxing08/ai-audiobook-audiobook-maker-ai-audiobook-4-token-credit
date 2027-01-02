@@ -21,3 +21,6 @@ _(none yet)_
 
 ## Lessons
 _(none yet)_
+
+- 2026-12-30 · cover — /m4b-audiobook → m4b audiobook（ring-1，semrush 计划页）：落地页已上线，标题/H1/canonical 均含 M4B Audiobook。 (from task_646c4eed3e4c4a1ab59d)
+- 2026-12-30 · log — 指南型落地页 /m4b-audiobook/ 上线：内容覆盖 M4B 定义、M4B vs MP3（章节/书签/封面）、何时选 M4B、免费工具四步流程；页面内链接 hub /（audiobook maker）与兄弟页 /how-to-make-an-audiobook/、/audiobook-maker-pricing-how-much/；首页可见入口链到本页。已批准文案、价格与工具未改动。 — why: 承接 ring-1 关键词 m4b audiobook，内容真实回答搜索意图。 (from task_646c4eed3e4c4a1ab59d)
