@@ -27,11 +27,7 @@
     {
       "id": "why-text",
       "title": "Why paste text instead of uploading a file",
-      "body": "Pasting is the fastest lane when your manuscript already lives in a notes app, a writing tool or an email to yourself: select the text, copy it, drop it in the box, and the maker starts reading it in seconds. No export step, no format questions, no cleanup of a file a word processor mangled.
-
-Pasted text is also the fix-it lane. If a chapter of a scanned PDF narrates gibberish, or a document came out of a converter with the headings scrambled, copy the passage as plain text instead and it narrates cleanly — the maker reads exactly the characters you give it. Type clear chapter headings like \"Chapter 4 — The Long Crossing\" into the text and the chapter split comes out right.
-
-If your book is already a tidy EPUB or PDF, the same browser tool accepts those directly from the [main tool page](/), and it also takes TXT files if you prefer to upload."
+      "body": "Pasting is the fastest lane when your manuscript already lives in a notes app, a writing tool or an email to yourself: select the text, copy it, drop it in the box, and the maker starts reading it in seconds. No export step, no format questions, no cleanup of a file a word processor mangled.\n\nPasted text is also the fix-it lane. If a chapter of a scanned PDF narrates gibberish, or a document came out of a converter with the headings scrambled, copy the passage as plain text instead and it narrates cleanly — the maker reads exactly the characters you give it. Type clear chapter headings like \"Chapter 4 — The Long Crossing\" into the text and the chapter split comes out right.\n\nIf your book is already a tidy EPUB or PDF, the same browser tool accepts those directly from the [main tool page](/), and it also takes TXT files if you prefer to upload."
     },
     {
       "id": "how-it-works",
@@ -59,30 +55,22 @@ If your book is already a tidy EPUB or PDF, the same browser tool accepts those 
     {
       "id": "chapters",
       "title": "How chapters are split",
-      "body": "The maker reads your pasted text for chapter headings — lines like \"Chapter 4 — The Long Crossing\" become the boundaries. Every boundary it finds becomes a separate piece of audio, and players use those to let listeners skip ahead, resume where they left off, and see sensible titles in the playlist instead of one enormous unnamed file.
-
-Text without clear headings still converts, but as one run-on block. Before you paste, make sure each chapter starts with its own heading line, and split very long chapters at a natural scene break so they are easier to preview and re-render. The preparation advice in the [full guide](/how-to-make-an-audiobook/) covers this in detail."
+      "body": "The maker reads your pasted text for chapter headings — lines like \"Chapter 4 — The Long Crossing\" become the boundaries. Every boundary it finds becomes a separate piece of audio, and players use those to let listeners skip ahead, resume where they left off, and see sensible titles in the playlist instead of one enormous unnamed file.\n\nText without clear headings still converts, but as one run-on block. Before you paste, make sure each chapter starts with its own heading line, and split very long chapters at a natural scene break so they are easier to preview and re-render. The preparation advice in the [full guide](/how-to-make-an-audiobook/) covers this in detail."
     },
     {
       "id": "privacy",
       "title": "Your text stays on your device",
-      "body": "The whole free conversion — splitting the chapters, rendering the voice, packaging the MP3 and the ZIP — runs in your browser. Pasted text never leaves your device, there is no account to create, and no server sees your manuscript.
-
-This is the free lane the site runs on: zero cost, nothing uploaded. The paid lanes, which add premium cloud voices and M4B packaging, do send your input to a server — that is what the credits pay for, and they are not on sale yet."
+      "body": "The whole free conversion — splitting the chapters, rendering the voice, packaging the MP3 and the ZIP — runs in your browser. Pasted text never leaves your device, there is no account to create, and no server sees your manuscript.\n\nThis is the free lane the site runs on: zero cost, nothing uploaded. The paid lanes, which add premium cloud voices and M4B packaging, do send your input to a server — that is what the credits pay for, and they are not on sale yet."
     },
     {
       "id": "limits",
       "title": "What the free maker handles",
-      "body": "One pass takes up to roughly 300,000 characters of text — about a 50,000-word manuscript, a comfortably full-length novel. A longer draft still converts: paste it in parts, render them one at a time, and keep the files in order.
-
-The tool makes no promise about rendering speed, because the work happens on your device and a faster machine finishes sooner. Keep the page visible while it renders so the browser does not throttle the work."
+      "body": "One pass takes up to roughly 300,000 characters of text — about a 50,000-word manuscript, a comfortably full-length novel. A longer draft still converts: paste it in parts, render them one at a time, and keep the files in order.\n\nThe tool makes no promise about rendering speed, because the work happens on your device and a faster machine finishes sooner. Keep the page visible while it renders so the browser does not throttle the work."
     },
     {
       "id": "formats",
       "title": "MP3 and a chapter ZIP, free",
-      "body": "The free conversion finishes with two downloads: one MP3 with the whole book, and a ZIP holding a separate audio file per chapter. That covers any player — phone, car, dedicated audiobook app.
-
-The paid lanes add premium cloud voices and a chaptered M4B packaged for players that read chapters natively — the [M4B audiobook](/m4b-audiobook/) guide explains when that packaging matters. Nothing on this site is on sale yet, and the free maker above needs no account at all."
+      "body": "The free conversion finishes with two downloads: one MP3 with the whole book, and a ZIP holding a separate audio file per chapter. That covers any player — phone, car, dedicated audiobook app.\n\nThe paid lanes add premium cloud voices and a chaptered M4B packaged for players that read chapters natively — the [M4B audiobook](/m4b-audiobook/) guide explains when that packaging matters. Nothing on this site is on sale yet, and the free maker above needs no account at all."
     },
     {
       "id": "start",
