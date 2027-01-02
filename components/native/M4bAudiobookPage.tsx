@@ -95,6 +95,12 @@ export default function M4bAudiobookPage({ route, config }: NativeRouteProps) {
             />
           </Section>
         ) : null}
+        <p>
+          Starting from plain text instead of a file? The{" "}
+          <a href="/text-to-audiobook/">text to audiobook maker</a> builds a
+          chaptered audiobook from pasted text in your browser, free and
+          without sign-up.
+        </p>
       </main>
       <SiteFooter config={config} />
     </div>
