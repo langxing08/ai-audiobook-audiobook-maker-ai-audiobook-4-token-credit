@@ -270,6 +270,18 @@
       "routeArchetype": "article_guide",
       "lastModified": "2027-01-01",
       "canonical": "/m4b-audiobook/"
+    },
+    {
+      "path": "/text-to-audiobook/",
+      "contentKey": "text-to-audiobook",
+      "role": "tool_variant",
+      "title": "Text to Audiobook Maker – Free, No Sign-Up",
+      "description": "Turn pasted text into an audiobook free in your browser. Paste a chapter or your whole draft, check the chapter split, preview the voice, then download MP3 plus a chapter ZIP — no upload, no sign-up.",
+      "index": true,
+      "navLabel": "Text to audiobook",
+      "routeArchetype": "tool",
+      "lastModified": "2027-01-01",
+      "canonical": "/text-to-audiobook/"
     }
   ],
   "nav": [
@@ -781,6 +793,10 @@
         {
           "label": "M4B audiobook",
           "href": "/m4b-audiobook/"
+        },
+        {
+          "label": "Text to audiobook",
+          "href": "/text-to-audiobook/"
         },
         {
           "label": "Contact",
