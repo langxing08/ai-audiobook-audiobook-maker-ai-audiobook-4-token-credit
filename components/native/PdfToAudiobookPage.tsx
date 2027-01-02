@@ -78,6 +78,9 @@ export default function PdfToAudiobookPage({ route, config }: NativeRouteProps) 
                           {cta.label}
                         </a>
                       ))}
+                      <a className="ss-secondary" href="/text-to-audiobook/">
+                        Text to Audiobook Maker
+                      </a>
                     </span>
                   }
                 />

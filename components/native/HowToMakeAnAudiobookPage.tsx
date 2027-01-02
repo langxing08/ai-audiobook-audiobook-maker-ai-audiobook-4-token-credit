@@ -82,6 +82,12 @@ export default function HowToMakeAnAudiobookPage({ route, config }: NativeRouteP
             />
           </Section>
         ) : null}
+        <p>
+          Have your manuscript as plain text? The{" "}
+          <a href="/text-to-audiobook/">text to audiobook maker</a> turns pasted
+          text into a chaptered audiobook in your browser, free and without
+          sign-up.
+        </p>
       </main>
       <SiteFooter config={config} />
     </div>

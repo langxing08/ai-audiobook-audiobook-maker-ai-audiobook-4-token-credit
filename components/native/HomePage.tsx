@@ -124,6 +124,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                           {ctas[1].label}
                         </a>
                       ) : null}
+                      <a className="ss-secondary" href="/text-to-audiobook/">
+                        Text to Audiobook Maker
+                      </a>
                     </span>
                   }
                 />
