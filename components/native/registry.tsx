@@ -37,7 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/epub-to-audiobook/": EpubToAudiobookPage,
   "/pdf-to-audiobook/": PdfToAudiobookPage,
   "/m4b-audiobook/": M4bAudiobookPage,
-  "/privacy/": PrivacyPage;
+  "/privacy/": PrivacyPage,
   "/refund/": RefundPage,
   "/terms/": TermsPage,
 };
