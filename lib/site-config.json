@@ -258,6 +258,18 @@
       "routeArchetype": "tool",
       "lastModified": "2027-01-01",
       "canonical": "/pdf-to-audiobook/"
+    },
+    {
+      "path": "/m4b-audiobook/",
+      "contentKey": "m4b-audiobook",
+      "role": "guide",
+      "title": "M4B Audiobook: What It Is and How to Make One Free",
+      "description": "What an M4B audiobook file is, how it differs from MP3 (chapters, bookmarks, cover art), when to choose it, and how to build a chaptered audiobook free in your browser — no sign-up.",
+      "index": true,
+      "navLabel": "M4B audiobook",
+      "routeArchetype": "article_guide",
+      "lastModified": "2027-01-01",
+      "canonical": "/m4b-audiobook/"
     }
   ],
   "nav": [
@@ -765,6 +777,10 @@
         {
           "label": "PDF to audiobook",
           "href": "/pdf-to-audiobook/"
+        },
+        {
+          "label": "M4B audiobook",
+          "href": "/m4b-audiobook/"
         },
         {
           "label": "Contact",
